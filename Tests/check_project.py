@@ -26,7 +26,7 @@ for phase in target["buildPhases"]:
     if phase["isa"] == "PBXSourcesBuildPhase":
         assert paths == {"Leerpret.swift", "Model.swift", "Play.swift"}
     if phase["isa"] == "PBXResourcesBuildPhase":
-        assert paths == {"course.json", "words.json", "sentences.json", "Assets.xcassets", "Engine.js"}
+        assert paths == {"course.json", "words.json", "sentences.json", "Assets.xcassets", "Engine.js", "Luisteren"}
     for name in paths:
         path = Path("App") / name
         assert path.exists()

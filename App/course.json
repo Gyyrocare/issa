@@ -83,6 +83,12 @@
       "🛒",
       "Euros",
       "extra"
+    ],
+    [
+      "Luister goed",
+      "👂",
+      "Compréhension orale",
+      "extra"
     ]
   ],
   "themes": [
@@ -287,5 +293,397 @@
     "school+poort",
     "fiets+bel",
     "huis+werk"
+  ],
+  "listening": [
+    {
+      "id": "luister01",
+      "level": 1,
+      "story": "Noor heeft een rode fiets.",
+      "question": "Welke kleur heeft haar fiets?",
+      "choices": [
+        "rood",
+        "groen",
+        "blauw"
+      ],
+      "icon": "🚲",
+      "source": "extra"
+    },
+    {
+      "id": "luister02",
+      "level": 1,
+      "story": "Sam stopt een appel in zijn boekentas.",
+      "question": "Wat neemt Sam mee?",
+      "choices": [
+        "een appel",
+        "een koek",
+        "een peer"
+      ],
+      "icon": "🎒",
+      "source": "extra"
+    },
+    {
+      "id": "luister03",
+      "level": 1,
+      "story": "Een kat slaapt onder de tafel.",
+      "question": "Waar slaapt de kat?",
+      "choices": [
+        "onder de tafel",
+        "op de tafel",
+        "naast de deur"
+      ],
+      "icon": "🐈",
+      "source": "extra"
+    },
+    {
+      "id": "luister04",
+      "level": 1,
+      "story": "Mila ziet drie eenden in de vijver.",
+      "question": "Hoeveel eenden ziet Mila?",
+      "choices": [
+        "drie",
+        "twee",
+        "vier"
+      ],
+      "icon": "🦆",
+      "source": "extra"
+    },
+    {
+      "id": "luister05",
+      "level": 1,
+      "story": "De hond van Finn heet Max.",
+      "question": "Hoe heet de hond?",
+      "choices": [
+        "Max",
+        "Finn",
+        "Tom"
+      ],
+      "icon": "🐶",
+      "source": "extra"
+    },
+    {
+      "id": "luister06",
+      "level": 1,
+      "story": "Lotte drinkt water bij haar boterham.",
+      "question": "Wat drinkt Lotte?",
+      "choices": [
+        "water",
+        "melk",
+        "sap"
+      ],
+      "icon": "🥪",
+      "source": "extra"
+    },
+    {
+      "id": "luister07",
+      "level": 1,
+      "story": "De bus stopt voor de school.",
+      "question": "Waar stopt de bus?",
+      "choices": [
+        "voor de school",
+        "bij het park",
+        "aan het station"
+      ],
+      "icon": "🚌",
+      "source": "extra"
+    },
+    {
+      "id": "luister08",
+      "level": 1,
+      "story": "Oma bakt een taart voor Ali.",
+      "question": "Voor wie is de taart?",
+      "choices": [
+        "voor Ali",
+        "voor oma",
+        "voor papa"
+      ],
+      "icon": "🎂",
+      "source": "extra"
+    },
+    {
+      "id": "luister09",
+      "level": 1,
+      "story": "De bal ligt in het gras.",
+      "question": "Waar ligt de bal?",
+      "choices": [
+        "in het gras",
+        "in de kast",
+        "op het dak"
+      ],
+      "icon": "⚽",
+      "source": "extra"
+    },
+    {
+      "id": "luister10",
+      "level": 1,
+      "story": "Op woensdag gaat Amir zwemmen.",
+      "question": "Wanneer gaat Amir zwemmen?",
+      "choices": [
+        "woensdag",
+        "vrijdag",
+        "maandag"
+      ],
+      "icon": "🏊",
+      "source": "extra"
+    },
+    {
+      "id": "luister11",
+      "level": 2,
+      "story": "Lina trekt haar jas aan. Dan doet ze haar muts op.",
+      "question": "Wat doet Lina eerst?",
+      "choices": [
+        "haar jas aantrekken",
+        "haar muts opzetten",
+        "haar schoenen aandoen"
+      ],
+      "icon": "🧥",
+      "source": "extra"
+    },
+    {
+      "id": "luister12",
+      "level": 2,
+      "story": "Sep heeft een blauwe bal en een gele vlieger.",
+      "question": "Welke kleur heeft de vlieger?",
+      "choices": [
+        "geel",
+        "blauw",
+        "rood"
+      ],
+      "icon": "🪁",
+      "source": "extra"
+    },
+    {
+      "id": "luister13",
+      "level": 2,
+      "story": "In de tuin zitten twee vogels. Er komt nog een vogel bij.",
+      "question": "Hoeveel vogels zijn er nu?",
+      "choices": [
+        "drie",
+        "twee",
+        "vier"
+      ],
+      "icon": "🐦",
+      "source": "extra"
+    },
+    {
+      "id": "luister14",
+      "level": 2,
+      "story": "Mats gaat met de fiets naar school. Zijn zus neemt de bus.",
+      "question": "Hoe gaat Mats naar school?",
+      "choices": [
+        "met de fiets",
+        "met de bus",
+        "te voet"
+      ],
+      "icon": "🏫",
+      "source": "extra"
+    },
+    {
+      "id": "luister15",
+      "level": 2,
+      "story": "Aan de bakker koopt papa brood. Bij de buren krijgt hij een ei.",
+      "question": "Wat krijgt papa van de buren?",
+      "choices": [
+        "een ei",
+        "brood",
+        "kaas"
+      ],
+      "icon": "🛍️",
+      "source": "extra"
+    },
+    {
+      "id": "luister16",
+      "level": 2,
+      "story": "De eekhoorn klimt in de boom. Hij verstopt een noot tussen de takken.",
+      "question": "Wat verstopt de eekhoorn?",
+      "choices": [
+        "een noot",
+        "een blad",
+        "een appel"
+      ],
+      "icon": "🐿️",
+      "source": "extra"
+    },
+    {
+      "id": "luister17",
+      "level": 2,
+      "story": "Bo zoekt haar bril op de tafel. Ze vindt hem in haar tas.",
+      "question": "Waar vindt Bo haar bril?",
+      "choices": [
+        "in haar tas",
+        "op de tafel",
+        "in de keuken"
+      ],
+      "icon": "👓",
+      "source": "extra"
+    },
+    {
+      "id": "luister18",
+      "level": 2,
+      "story": "Zaterdag speelt Noor voetbal. Zondag gaat ze naar opa.",
+      "question": "Wat doet Noor op zondag?",
+      "choices": [
+        "naar opa gaan",
+        "voetballen",
+        "naar school gaan"
+      ],
+      "icon": "📅",
+      "source": "extra"
+    },
+    {
+      "id": "luister19",
+      "level": 2,
+      "story": "Eerst leest de juf een verhaal. Daarna mogen de kinderen tekenen.",
+      "question": "Wat doen de kinderen na het verhaal?",
+      "choices": [
+        "tekenen",
+        "zingen",
+        "eten"
+      ],
+      "icon": "📖",
+      "source": "extra"
+    },
+    {
+      "id": "luister20",
+      "level": 2,
+      "story": "In de voormiddag regent het. Na de middag schijnt de zon.",
+      "question": "Wanneer regent het?",
+      "choices": [
+        "in de voormiddag",
+        "na de middag",
+        "de hele dag"
+      ],
+      "icon": "🌦️",
+      "source": "extra"
+    },
+    {
+      "id": "luister21",
+      "level": 3,
+      "story": "De lucht wordt donker. Bas trekt zijn laarzen aan en neemt een paraplu mee. Even later hoort hij druppels op het doek.",
+      "question": "Waarom neemt Bas een paraplu mee?",
+      "choices": [
+        "Hij verwacht regen.",
+        "Hij gaat slapen.",
+        "Hij wil vliegen."
+      ],
+      "icon": "👢",
+      "source": "extra"
+    },
+    {
+      "id": "luister22",
+      "level": 3,
+      "story": "Sara wil een boek lezen. Haar broer slaapt in dezelfde kamer. Ze doet de deur zachtjes dicht.",
+      "question": "Waarom doet Sara dat zo zachtjes?",
+      "choices": [
+        "Haar broer slaapt.",
+        "Ze is haar boek kwijt.",
+        "De deur is stuk."
+      ],
+      "icon": "📚",
+      "source": "extra"
+    },
+    {
+      "id": "luister23",
+      "level": 3,
+      "story": "Daan staat klaar om te voetballen. Hij hoort de fluit van de scheidsrechter. Meteen speelt hij de bal naar zijn vriend.",
+      "question": "Wat doet Daan na het fluitsignaal?",
+      "choices": [
+        "Hij geeft een pas.",
+        "Hij trekt zijn schoenen aan.",
+        "Hij gaat naar huis."
+      ],
+      "icon": "⚽",
+      "source": "extra"
+    },
+    {
+      "id": "luister24",
+      "level": 3,
+      "story": "Het is vandaag dinsdag. Morgen gaat de klas naar de boerderij. Iedereen moet laarzen meebrengen.",
+      "question": "Op welke dag gaat de klas naar de boerderij?",
+      "choices": [
+        "woensdag",
+        "dinsdag",
+        "donderdag"
+      ],
+      "icon": "🚜",
+      "source": "extra"
+    },
+    {
+      "id": "luister25",
+      "level": 3,
+      "story": "Mila zet een ijsblokje op een bord in de zon. Ze gaat even naar binnen. Als ze terugkomt, ligt er water op het bord.",
+      "question": "Wat is er met het ijs gebeurd?",
+      "choices": [
+        "Het is gesmolten.",
+        "Het is weggevlogen.",
+        "Het is groter geworden."
+      ],
+      "icon": "☀️",
+      "source": "extra"
+    },
+    {
+      "id": "luister26",
+      "level": 3,
+      "story": "Opa legt drie peren in een mand. Hij geeft er eentje aan Noor. De andere peren blijven in de mand.",
+      "question": "Hoeveel peren blijven er in de mand?",
+      "choices": [
+        "twee",
+        "drie",
+        "één"
+      ],
+      "icon": "🧺",
+      "source": "extra"
+    },
+    {
+      "id": "luister27",
+      "level": 3,
+      "story": "De trein vertrekt om negen uur. Sam komt om half tien aan in het station. De trein is al weg.",
+      "question": "Waarom mist Sam de trein?",
+      "choices": [
+        "Hij is te laat.",
+        "Hij is te vroeg.",
+        "De trein rijdt niet."
+      ],
+      "icon": "🚆",
+      "source": "extra"
+    },
+    {
+      "id": "luister28",
+      "level": 3,
+      "story": "In de herfst verstopt een eekhoorn noten onder de grond. In de winter vindt hij minder eten. Dan zoekt hij de noten weer op.",
+      "question": "Waarom verstopt hij de noten?",
+      "choices": [
+        "Om later te eten.",
+        "Om een nest te bouwen.",
+        "Om te spelen."
+      ],
+      "icon": "🍂",
+      "source": "extra"
+    },
+    {
+      "id": "luister29",
+      "level": 3,
+      "story": "De juf zegt dat de kinderen eerst hun handen moeten wassen. Dan mogen ze hun boterhammen opeten. Daarna gaan ze buiten spelen.",
+      "question": "Wat doen de kinderen vlak voor ze buiten spelen?",
+      "choices": [
+        "Ze eten hun boterhammen.",
+        "Ze wassen hun handen.",
+        "Ze maken hun boekentas."
+      ],
+      "icon": "🏫",
+      "source": "extra"
+    },
+    {
+      "id": "luister30",
+      "level": 3,
+      "story": "De bal rolt onder de bank. Noor kan er met haar hand niet bij. Ze haalt een bezem en rolt de bal naar zich toe.",
+      "question": "Waarvoor gebruikt Noor de bezem?",
+      "choices": [
+        "Om de bal te pakken.",
+        "Om de vloer te vegen.",
+        "Om de bank te poetsen."
+      ],
+      "icon": "⚽",
+      "source": "extra"
+    }
   ]
 }

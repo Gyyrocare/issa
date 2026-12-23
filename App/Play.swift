@@ -35,6 +35,7 @@ struct Play: View {
         guard !correct else { return }
         typing = false
         reading = false
+        school.stopAudio()
         if school.check(input, errors: errors, help: help, seconds: seconds) {
             correct = true
             wrong = false
@@ -82,7 +83,11 @@ struct Play: View {
                     }
                     if !card.audio.isEmpty {
                         Button("🔊  Luister nog eens") { school.say(speech) }.buttonStyle(Tile(bg: mint))
-                        if school.noVoice {
+                        if card.kind == "listen" {
+                            Button("🐢  Luister trager") { school.say(speech, slow: true) }.buttonStyle(Tile())
+                            if correct { Text(card.audio).font(.body).panel() }
+                        }
+                        if school.noVoice && !correct {
                             Text("Geen Vlaamse stem. Kijk en oefen.").foregroundStyle(pine)
                             Text(card.audio).panel()
                         }

@@ -34,10 +34,16 @@ Les fichiers App/words.json et App/sentences.json indexent le contenu par règle
 }
 ```
 
-Chaque carte contient dans l’ordre une image Unicode, une question, la bonne réponse, deux distracteurs et un indice. Les choix sont mélangés. Conserver l’ordre des quatorze jeux car les statistiques utilisent leur position. Les nouvelles mécaniques nécessitent une adaptation du moteur.
+Chaque carte contient dans l’ordre une image Unicode, une question, la bonne réponse, deux distracteurs et un indice. Les choix sont mélangés. Conserver l’ordre des quinze jeux car les statistiques utilisent leur position. Les nouvelles mécaniques nécessitent une adaptation du moteur.
 
 ## Vérifier
 
 Avec Node 20 ou plus récent, lancer `node Tests/test.cjs` depuis la racine du dépôt. Pour les contrôles statiques facultatifs installer tree-sitter, tree-sitter-swift, openstep-parser et Pillow, puis lancer `python Tests/check_project.py`.
 
 Sur iPhone, vérifier le son nl-BE en mode avion, la saisie avec le clavier néerlandais, le glissement des aiguilles, le défilement sur petit écran, la suspension du minuteur en arrière-plan et le retour des progrès après fermeture. Vérifier également une séance de dix minutes complète et le bilan parental. Ces essais matériels restent à réaliser.
+
+## Compréhension orale
+
+Luister goed utilise 30 enregistrements synthétisés localement avec [Piper, Nathalie medium nl_BE](https://huggingface.co/rhasspy/piper-voices/blob/main/nl/nl_BE/nathalie/medium/MODEL_CARD). La fiche indique CC0 pour le corpus source. Seuls les extraits AAC générés sont inclus. Le modèle et le moteur Piper ne sont pas distribués avec le jeu.
+
+Les dix exercices par niveau vont du repérage de détails à la compréhension de petites histoires. Le bouton tortue rejoue le son à 80 %. La question écrite est disponible comme indice et la transcription complète après réussite. Les autres jeux gardent la synthèse vocale iOS.

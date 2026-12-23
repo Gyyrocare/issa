@@ -8,11 +8,25 @@ for(const [list,field,min] of [[db.words,"w",600],[db.sentences,"text",200]]) {
     console.log(field,list.length);
 }
 const e={DATA:db}; vm.runInNewContext(fs.readFileSync("App/Engine.js","utf8"),e);
-for(let s=0;s<200;s++) assert(e.plan(s).every(i=>i>=0&&i<14));
+for(let s=0;s<200;s++) assert(e.plan(s).every(i=>i>=0&&i<15));
+const clips=db.course.listening;
+assert.equal(new Set(clips.map(c=>c.id)).size,30);
+for(const c of clips) {
+    assert.equal(new Set(c.choices).size,3);
+    assert(fs.statSync("App/Luisteren/"+c.id+".m4a").size>10000);
+}
+for(const level of [1,2,3]) assert.equal(clips.filter(c=>c.level===level).length,10);
 const kinds=new Set();
-for(let g=0;g<14;g++)for(let l=1;l<=3;l++)for(let i=0;i<250;i++) {
+for(let g=0;g<15;g++)for(let l=1;l<=3;l++)for(let i=0;i<250;i++) {
     const q=e.exercise(g,l,db);
     kinds.add(q.kind);
+    if(g===14) {
+        const c=clips.find(o=>o.id===q.clip);
+        assert.equal(q.audio,c.story+" "+c.question);
+        assert.equal(q.answer,c.choices[0]);
+        assert.equal(q.kind,"listen");
+        assert.equal(c.level,l);
+    }
     assert(q.prompt&&q.answer&&q.hint&&q.source,JSON.stringify(q));
     if(q.choices.length) assert(q.choices.includes(q.answer)&&q.choices.length>=2);
     if(q.kind==="order") assert.equal(q.items.slice().sort().join(" "),q.answer.split(" ").sort().join(" "));
@@ -26,7 +40,7 @@ for(let g=0;g<14;g++)for(let l=1;l<=3;l++)for(let i=0;i<250;i++) {
     }
     if(g===12) assert(/^(?:[1-9]|1[012]):(00|15|30|45)$/.test(q.answer));
 }
-console.log("10500 cards",...kinds);
+console.log("11250 cards",...kinds);
 let state=e.startState();
 const q=e.exercise(0,1,db);
 for(let i=0;i<3;i++) e.record(state,q,0,false,0);
@@ -65,10 +79,10 @@ for(let today=0;today<200;today++) {
     send("finish",{today});
     assert.equal(current.sessions,today+1);
 }
-assert.equal(covered.size,14);
+assert.equal(covered.size,15);
 assert(current.readings.length);
 assert.equal(Object.values(current.stats).reduce((a,b)=>a+b.total,0),2400);
 assert.equal(send("finish",{today:201}).state.sessions,200);
 db.course.themes.push({title:"Test",source:"extra",cards:[["A","B","C","D","E","F"]]});
 assert.equal(send("next",{mode:9,theme:1,index:0,today:201}).card.answer,"C");
-console.log("200 sessions / 2400 responses / 14 games / new JSON theme OK");
+console.log("200 sessions / 2400 responses / 15 games / new JSON theme OK");

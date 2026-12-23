@@ -171,6 +171,12 @@ function exercise(g,l,db,theme=-1) {
         const label=m===0?h+" uur":m===15?"kwart over "+h:m===30?"half "+next:"kwart voor "+next;
         return make("Zet de klok juist.",label,h+":"+pad(m),"De grote wijzer toont de minuten.",null,"clock");
     }
+    case 14: {
+        const clip=pick(course.listening.filter(o=>o.level===l));
+        q.clip=clip.id;
+        q.audio=clip.story+" "+clip.question;
+        return make("Luister en kies.",clip.icon,clip.choices[0],clip.question,clip.choices.slice(1),"listen");
+    }
     case 13:
         return make("Betaal gepast.",n+" euro",n,"Gebruik eerst de grootste biljetten die passen.",null,"cash");
     }
@@ -187,7 +193,7 @@ function nextCard(state,mode,index,today,db,theme) {
     const due=state.queue.filter(r=>r.day<=today).sort((a,b)=>a.day-b.day);
     if((mode===-2||mode===-1&&index%3===0)&&due.length)
         return {...due[0].card,review:true};
-    const game=mode>=0?mode:plan(state.sessions)[Math.floor(index/3)%4];
+    const game=mode>=0?mode:index%12===4?14:plan(state.sessions)[Math.floor(index/3)%4];
     const stat=state.stats[game];
     const level=stat?stat.level:1;
     let q;

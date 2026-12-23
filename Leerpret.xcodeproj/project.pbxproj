@@ -4,6 +4,8 @@
  classes = {};
  objectVersion = 56;
  objects = {
+ BBBBBBBBBBBBBBBBBBBBBBB1 = { isa = PBXFileReference; lastKnownFileType = folder; path = Luisteren; sourceTree = "<group>"; };
+ BBBBBBBBBBBBBBBBBBBBBBB2 = { isa = PBXBuildFile; fileRef = BBBBBBBBBBBBBBBBBBBBBBB1; };
  AAAAAAAAAAAAAAAAAAAAAA14 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Leerpret.swift; sourceTree = "<group>"; };
  AAAAAAAAAAAAAAAAAAAAAA1E = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA14; };
  AAAAAAAAAAAAAAAAAAAAAA15 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
@@ -22,12 +24,12 @@
  AAAAAAAAAAAAAAAAAAAAAA25 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA1B; };
  AAAAAAAAAAAAAAAAAAAAAAA1 = { isa = PBXProject; attributes = { LastUpgradeCheck = 1600; }; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAAA9; compatibilityVersion = "Xcode 14.0"; developmentRegion = nl; knownRegions = (nl, fr, Base,); mainGroup = AAAAAAAAAAAAAAAAAAAAAAA2; productRefGroup = AAAAAAAAAAAAAAAAAAAAAAA4; projectDirPath = ""; projectRoot = ""; targets = (AAAAAAAAAAAAAAAAAAAAAAA5,); };
  AAAAAAAAAAAAAAAAAAAAAAA2 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAAA3, AAAAAAAAAAAAAAAAAAAAAAA4,); sourceTree = "<group>"; };
- AAAAAAAAAAAAAAAAAAAAAAA3 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAA14, AAAAAAAAAAAAAAAAAAAAAA15, AAAAAAAAAAAAAAAAAAAAAA16, AAAAAAAAAAAAAAAAAAAAAA17, AAAAAAAAAAAAAAAAAAAAAA18, AAAAAAAAAAAAAAAAAAAAAA19, AAAAAAAAAAAAAAAAAAAAAA1A, AAAAAAAAAAAAAAAAAAAAAA1B,); path = App; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAAA3 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAA14, AAAAAAAAAAAAAAAAAAAAAA15, AAAAAAAAAAAAAAAAAAAAAA16, AAAAAAAAAAAAAAAAAAAAAA17, AAAAAAAAAAAAAAAAAAAAAA18, AAAAAAAAAAAAAAAAAAAAAA19, AAAAAAAAAAAAAAAAAAAAAA1A, AAAAAAAAAAAAAAAAAAAAAA1B, BBBBBBBBBBBBBBBBBBBBBBB1,); path = App; sourceTree = "<group>"; };
  AAAAAAAAAAAAAAAAAAAAAAA4 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAAA6,); name = Products; sourceTree = "<group>"; };
  AAAAAAAAAAAAAAAAAAAAAAA5 = { isa = PBXNativeTarget; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAAAA; buildPhases = (AAAAAAAAAAAAAAAAAAAAAAA7, AAAAAAAAAAAAAAAAAAAAAAAF, AAAAAAAAAAAAAAAAAAAAAAA8,); buildRules = (); dependencies = (); name = Leerpret; productName = Leerpret; productReference = AAAAAAAAAAAAAAAAAAAAAAA6; productType = "com.apple.product-type.application"; };
  AAAAAAAAAAAAAAAAAAAAAAA6 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Leerpret.app; sourceTree = BUILT_PRODUCTS_DIR; };
  AAAAAAAAAAAAAAAAAAAAAAA7 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA1E, AAAAAAAAAAAAAAAAAAAAAA1F, AAAAAAAAAAAAAAAAAAAAAA20,); runOnlyForDeploymentPostprocessing = 0; };
- AAAAAAAAAAAAAAAAAAAAAAA8 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA21, AAAAAAAAAAAAAAAAAAAAAA22, AAAAAAAAAAAAAAAAAAAAAA23, AAAAAAAAAAAAAAAAAAAAAA24, AAAAAAAAAAAAAAAAAAAAAA25,); runOnlyForDeploymentPostprocessing = 0; };
+ AAAAAAAAAAAAAAAAAAAAAAA8 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA21, AAAAAAAAAAAAAAAAAAAAAA22, AAAAAAAAAAAAAAAAAAAAAA23, AAAAAAAAAAAAAAAAAAAAAA24, AAAAAAAAAAAAAAAAAAAAAA25, BBBBBBBBBBBBBBBBBBBBBBB2,); runOnlyForDeploymentPostprocessing = 0; };
  AAAAAAAAAAAAAAAAAAAAAAAF = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
  AAAAAAAAAAAAAAAAAAAAAAA9 = { isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAAAB, AAAAAAAAAAAAAAAAAAAAAAAC,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
  AAAAAAAAAAAAAAAAAAAAAAAB = { isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };

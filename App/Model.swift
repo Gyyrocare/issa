@@ -7,6 +7,7 @@ struct Card: Codable {
     let kind, prompt, face, answer, audio, hint, source: String
     let choices, items: [String]
     var review: Bool?
+    var clip: String?
 }
 struct Stats: Codable {
     let level, total, correct, streak: Int
@@ -63,6 +64,7 @@ final class School: ObservableObject {
     @Published var serial = 0
     private var theme = -1
     private let context = JSContext()!
+    private var player: AVAudioPlayer?
     private let voice = AVSpeechSynthesizer()
     private let store = "leerpret.progress.v1"
     private let calendar = Calendar(identifier: .gregorian)
@@ -151,15 +153,30 @@ final class School: ObservableObject {
         done = false
         refresh()
     }
-    func stopAudio() { voice.stopSpeaking(at: .immediate) }
-    func say(_ text: String) {
+    func stopAudio() {
+        player?.stop()
+        player = nil
+        voice.stopSpeaking(at: .immediate)
+    }
+    func say(_ text: String, slow: Bool = false) {
         stopAudio()
+        if let clip = card?.clip, card?.audio == text,
+           let url = Bundle.main.url(forResource: clip, withExtension: "m4a", subdirectory: "Luisteren"),
+           let recording = try? AVAudioPlayer(contentsOf: url) {
+            recording.enableRate = true
+            recording.rate = slow ? 0.8 : 1.0
+            if recording.play() {
+                player = recording
+                noVoice = false
+                return
+            }
+        }
         guard let belgian = AVSpeechSynthesisVoice.speechVoices().first(where: { $0.language == "nl-BE" })
         else { noVoice = true; return }
         noVoice = false
         let line = AVSpeechUtterance(string: text)
         line.voice = belgian
-        line.rate = 0.43
+        line.rate = slow ? 0.34 : 0.43
         voice.speak(line)
     }
 }
