@@ -1,0 +1,43 @@
+# Leerpret pour iPhone
+
+Application autonome pour le 2e leerjaar. Interface SwiftUI, synthèse vocale AVFoundation en nl-BE et exercices JavaScriptCore embarqués. Aucun service en ligne, compte, dépendance de compilation externe ou photo scolaire. Les progrès sont enregistrés dans les préférences locales d’un seul profil.
+
+## Ouvrir sur Mac
+
+Ouvrir Leerpret.xcodeproj avec Xcode 16 ou plus récent. Sélectionner la cible Leerpret et un simulateur iPhone sous iOS 17 ou plus récent. Lancer avec ⌘R. Pour un iPhone physique, choisir une équipe de signature dans Signing & Capabilities et personnaliser l’identifiant be.leerpret.oefenen si nécessaire. L’archive fournie contient les sources.
+
+Pour compiler sans signature depuis la racine du dépôt sur Mac avec le SDK du simulateur installé, exécuter
+
+```sh
+xcodebuild -project Leerpret.xcodeproj -target Leerpret -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
+```
+
+## Utilisation
+
+- **Start mijn dag** lance une séance de dix minutes au premier plan. Terminer l’exercice en cours puis toucher **Klaar** pour valider la séance. Sortir par la maison conserve les réponses mais ne valide pas une séance écourtée.
+- **Vrij spelen** ouvre une série libre de dix exercices. **Nog eens oefenen** apparaît quand des rappels sont dus. Les exercices ratés reviennent à J+1, 3, 7 et 14. Après une nouvelle erreur, le calendrier repart de ce jour. Les retards laissent au moins une journée entre deux rappels.
+- Dans l’horloge, faire glisser la petite aiguille depuis le centre ou la grande depuis le bord. Les boutons règlent chaque aiguille séparément. Pour les cartes de mots et de nombres, toucher les éléments dans l’ordre.
+- La dictée nécessite une voix néerlandaise de Belgique installée sur l’iPhone. Sans cette voix, le mot est visible et la réponse est comptée comme aidée. Le minuteur de lecture est facultatif. Il mesure le temps déclaré et la question vérifie la compréhension. Le parent évalue la prononciation.
+- L’icône des deux personnes ouvre le bilan en français. Les références comme H7 identifient les supports pédagogiques privés. « complément » indique une extension. Les exemples sont originaux.
+
+## Modifier le contenu
+
+Les fichiers App/words.json et App/sentences.json indexent le contenu par règle, niveau et origine pédagogique. Dans App/course.json, ajouter à themes un objet de la forme suivante puis recompiler. Le menu de découverte apparaît à partir de deux thèmes.
+
+```json
+{
+  "title": "In de tuin",
+  "source": "extra",
+  "cards": [
+    ["🐌", "Welk dier zie je?", "slak", "spin", "worm", "Het draagt een huisje."]
+  ]
+}
+```
+
+Chaque carte contient dans l’ordre une image Unicode, une question, la bonne réponse, deux distracteurs et un indice. Les choix sont mélangés. Conserver l’ordre des quatorze jeux car les statistiques utilisent leur position. Les nouvelles mécaniques nécessitent une adaptation du moteur.
+
+## Vérifier
+
+Avec Node 20 ou plus récent, lancer `node Tests/test.cjs` depuis la racine du dépôt. Pour les contrôles statiques facultatifs installer tree-sitter, tree-sitter-swift, openstep-parser et Pillow, puis lancer `python Tests/check_project.py`.
+
+Sur iPhone, vérifier le son nl-BE en mode avion, la saisie avec le clavier néerlandais, le glissement des aiguilles, le défilement sur petit écran, la suspension du minuteur en arrière-plan et le retour des progrès après fermeture. Vérifier également une séance de dix minutes complète et le bilan parental. Ces essais matériels restent à réaliser.
