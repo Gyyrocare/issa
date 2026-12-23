@@ -1,0 +1,291 @@
+{
+  "games": [
+    [
+      "Bouw het getal",
+      "🧱",
+      "Les dizaines",
+      "H7"
+    ],
+    [
+      "Spring verder",
+      "🐸",
+      "Suites et comparaisons",
+      "B3,H8"
+    ],
+    [
+      "Over de tien",
+      "🌉",
+      "Calcul mental",
+      "B2,F5,G5,extra"
+    ],
+    [
+      "Maak groepjes",
+      "🍎",
+      "Tables et partages",
+      "F4"
+    ],
+    [
+      "Rekenverhalen",
+      "🎒",
+      "Problèmes",
+      "F5,extra"
+    ],
+    [
+      "Klankzoeker",
+      "🔎",
+      "Orthographe",
+      "C1,G2,extra"
+    ],
+    [
+      "Woordbouwer",
+      "🧩",
+      "Mots composés",
+      "H3,G6"
+    ],
+    [
+      "Luister en schrijf",
+      "🎧",
+      "Dictée",
+      "extra"
+    ],
+    [
+      "Lees mee",
+      "📖",
+      "Lecture",
+      "H1,extra"
+    ],
+    [
+      "Op ontdekking",
+      "🌱",
+      "Découverte",
+      "D5,D6,D7,D8,D9,A1"
+    ],
+    [
+      "Kalenderpret",
+      "📅",
+      "Calendrier",
+      "H5,H6"
+    ],
+    [
+      "Goed gemeten",
+      "📏",
+      "Mesures",
+      "C6,extra"
+    ],
+    [
+      "Hoe laat is het?",
+      "🕰️",
+      "Heures",
+      "extra"
+    ],
+    [
+      "In de winkel",
+      "🛒",
+      "Euros",
+      "extra"
+    ]
+  ],
+  "themes": [
+    {
+      "title": "In het bos",
+      "source": "B1,D5,D6,D7,D8,D9,A1",
+      "cards": [
+        [
+          "🐿️",
+          "Welk dier zie je?",
+          "eekhoorn",
+          "vos",
+          "muis",
+          "Hij heeft een pluimstaart."
+        ],
+        [
+          "🦇",
+          "Welk dier zie je?",
+          "vleermuis",
+          "mier",
+          "uil",
+          "Dit zoogdier kan vliegen."
+        ],
+        [
+          "🐜",
+          "Hoeveel poten heeft een mier?",
+          "6",
+          "4",
+          "8",
+          "Tel drie paar."
+        ],
+        [
+          "🌳",
+          "Wat haalt water uit de grond?",
+          "de wortel",
+          "de kruin",
+          "het blad",
+          "Zoek onder de grond."
+        ],
+        [
+          "🍄",
+          "Hoe heet de bovenkant van een paddenstoel?",
+          "de hoed",
+          "de steel",
+          "de ring",
+          "Je zet hem ook op je hoofd."
+        ],
+        [
+          "🌲",
+          "Wat groeit er aan een den?",
+          "een dennenappel",
+          "een eikel",
+          "een peer",
+          "Het woord begint met den."
+        ],
+        [
+          "🍂",
+          "In welk seizoen vallen veel bladeren?",
+          "herfst",
+          "lente",
+          "zomer",
+          "Het komt na de zomer."
+        ],
+        [
+          "🦇",
+          "Waarmee hoort een vleermuis?",
+          "met de oren",
+          "met de duimen",
+          "met de knieën",
+          "Denk aan wat je gebruikt om te luisteren."
+        ],
+        [
+          "🌳",
+          "Aan welke boom groeit een eikel?",
+          "de eik",
+          "de den",
+          "de notelaar",
+          "Luister naar het begin van eikel."
+        ],
+        [
+          "🐿️",
+          "Wat helpt bij het klimmen?",
+          "scherpe klauwen",
+          "zachte oren",
+          "een grijze vacht",
+          "Denk aan grip."
+        ],
+        [
+          "🍄",
+          "Waaruit kan een nieuwe zwam groeien?",
+          "een spore",
+          "een noot",
+          "een veer",
+          "Het is heel klein en geen zaad."
+        ],
+        [
+          "🐜",
+          "Waar zitten de voelsprieten?",
+          "op de kop",
+          "op het achterlijf",
+          "op een poot",
+          "Ze zitten dicht bij de ogen."
+        ]
+      ]
+    }
+  ],
+  "stories": [
+    [
+      "Pim heeft een rode pet. Hij legt ze op de bank. De wind blaast de pet in het gras.",
+      "Waar ligt de pet nu?",
+      "in het gras",
+      "op de bank",
+      "in de kast"
+    ],
+    [
+      "Noor loopt naar de beek. Daar ziet ze een kikker. Plons! Hij duikt in het water.",
+      "Wie duikt in de beek?",
+      "een kikker",
+      "Noor",
+      "een vis"
+    ],
+    [
+      "Een mier vindt een kruimel. Die is te zwaar. Twee andere mieren komen helpen. Samen lukt het.",
+      "Hoeveel mieren dragen de kruimel?",
+      "drie",
+      "twee",
+      "één"
+    ],
+    [
+      "Lina zaait een pit in een pot. Elke dag geeft ze water. Na een week ziet ze een groen blaadje.",
+      "Wat ziet Lina na een week?",
+      "een blaadje",
+      "een appel",
+      "een bloem"
+    ],
+    [
+      "De bus stopt voor de school. Sep stapt uit met zijn tas. Zijn brooddoos ligt nog op de stoel in de bus.",
+      "Wat vergeet Sep?",
+      "zijn brooddoos",
+      "zijn tas",
+      "zijn jas"
+    ],
+    [
+      "De lucht wordt donker. Bas trekt zijn laarzen aan en neemt een paraplu mee. Even later hoort hij druppels op het doek.",
+      "Waarom neemt Bas een paraplu mee?",
+      "Hij verwacht regen.",
+      "Hij gaat slapen.",
+      "Hij wil vliegen."
+    ],
+    [
+      "Ada wil een hut bouwen. Eerst zoekt ze takken. Dan legt ze er bladeren op. Onder het dak blijft haar knuffel droog.",
+      "Waarvan is het dak gemaakt?",
+      "van bladeren",
+      "van glas",
+      "van wol"
+    ],
+    [
+      "In de herfst verstopt een eekhoorn noten onder de grond. Als het in de winter koud is, zoekt hij zijn voorraad weer op.",
+      "Wanneer verstopt hij de noten?",
+      "in de herfst",
+      "in de winter",
+      "in de zomer"
+    ],
+    [
+      "Mats wil een kaart voor oma maken. Hij knipt een hart uit rood papier. Papa helpt hem om de kaart in de brievenbus te steken.",
+      "Voor wie is de kaart?",
+      "voor oma",
+      "voor papa",
+      "voor Mats"
+    ]
+  ],
+  "compounds": [
+    "voet+bal",
+    "lees+boek",
+    "lees+bril",
+    "doel+punt",
+    "droom+reis",
+    "maan+dag",
+    "fiets+helm",
+    "deur+bel",
+    "vuur+pijl",
+    "zee+leeuw",
+    "drie+hoek",
+    "hak+bijl",
+    "hoofd+pijn",
+    "nacht+uil",
+    "tuin+bank",
+    "vet+vlek",
+    "school+tas",
+    "huis+deur",
+    "tuin+huis",
+    "zeil+boot",
+    "ijs+beer",
+    "bad+pak",
+    "zak+lamp",
+    "tafel+kleed",
+    "appel+boom",
+    "speel+tuin",
+    "zwem+broek",
+    "hand+doek",
+    "strand+bal",
+    "school+poort",
+    "fiets+bel",
+    "huis+werk"
+  ]
+}

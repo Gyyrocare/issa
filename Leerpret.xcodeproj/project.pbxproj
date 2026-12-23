@@ -1,0 +1,40 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+ AAAAAAAAAAAAAAAAAAAAAA14 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Leerpret.swift; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAA1E = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA14; };
+ AAAAAAAAAAAAAAAAAAAAAA15 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAA1F = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA15; };
+ AAAAAAAAAAAAAAAAAAAAAA16 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Play.swift; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAA20 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA16; };
+ AAAAAAAAAAAAAAAAAAAAAA17 = { isa = PBXFileReference; lastKnownFileType = text; path = Engine.js; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAA21 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA17; };
+ AAAAAAAAAAAAAAAAAAAAAA18 = { isa = PBXFileReference; lastKnownFileType = text.json; path = course.json; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAA22 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA18; };
+ AAAAAAAAAAAAAAAAAAAAAA19 = { isa = PBXFileReference; lastKnownFileType = text.json; path = sentences.json; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAA23 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA19; };
+ AAAAAAAAAAAAAAAAAAAAAA1A = { isa = PBXFileReference; lastKnownFileType = text.json; path = words.json; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAA24 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA1A; };
+ AAAAAAAAAAAAAAAAAAAAAA1B = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAA25 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA1B; };
+ AAAAAAAAAAAAAAAAAAAAAAA1 = { isa = PBXProject; attributes = { LastUpgradeCheck = 1600; }; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAAA9; compatibilityVersion = "Xcode 14.0"; developmentRegion = nl; knownRegions = (nl, fr, Base,); mainGroup = AAAAAAAAAAAAAAAAAAAAAAA2; productRefGroup = AAAAAAAAAAAAAAAAAAAAAAA4; projectDirPath = ""; projectRoot = ""; targets = (AAAAAAAAAAAAAAAAAAAAAAA5,); };
+ AAAAAAAAAAAAAAAAAAAAAAA2 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAAA3, AAAAAAAAAAAAAAAAAAAAAAA4,); sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAAA3 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAA14, AAAAAAAAAAAAAAAAAAAAAA15, AAAAAAAAAAAAAAAAAAAAAA16, AAAAAAAAAAAAAAAAAAAAAA17, AAAAAAAAAAAAAAAAAAAAAA18, AAAAAAAAAAAAAAAAAAAAAA19, AAAAAAAAAAAAAAAAAAAAAA1A, AAAAAAAAAAAAAAAAAAAAAA1B,); path = App; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAAA4 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAAA6,); name = Products; sourceTree = "<group>"; };
+ AAAAAAAAAAAAAAAAAAAAAAA5 = { isa = PBXNativeTarget; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAAAA; buildPhases = (AAAAAAAAAAAAAAAAAAAAAAA7, AAAAAAAAAAAAAAAAAAAAAAAF, AAAAAAAAAAAAAAAAAAAAAAA8,); buildRules = (); dependencies = (); name = Leerpret; productName = Leerpret; productReference = AAAAAAAAAAAAAAAAAAAAAAA6; productType = "com.apple.product-type.application"; };
+ AAAAAAAAAAAAAAAAAAAAAAA6 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Leerpret.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ AAAAAAAAAAAAAAAAAAAAAAA7 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA1E, AAAAAAAAAAAAAAAAAAAAAA1F, AAAAAAAAAAAAAAAAAAAAAA20,); runOnlyForDeploymentPostprocessing = 0; };
+ AAAAAAAAAAAAAAAAAAAAAAA8 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA21, AAAAAAAAAAAAAAAAAAAAAA22, AAAAAAAAAAAAAAAAAAAAAA23, AAAAAAAAAAAAAAAAAAAAAA24, AAAAAAAAAAAAAAAAAAAAAA25,); runOnlyForDeploymentPostprocessing = 0; };
+ AAAAAAAAAAAAAAAAAAAAAAAF = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ AAAAAAAAAAAAAAAAAAAAAAA9 = { isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAAAB, AAAAAAAAAAAAAAAAAAAAAAAC,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ AAAAAAAAAAAAAAAAAAAAAAAB = { isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+ AAAAAAAAAAAAAAAAAAAAAAAC = { isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+ AAAAAAAAAAAAAAAAAAAAAAAA = { isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAAAD, AAAAAAAAAAAAAAAAAAAAAAAE,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ AAAAAAAAAAAAAAAAAAAAAAAD = { isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = be.leerpret.oefenen; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; TARGETED_DEVICE_FAMILY = 1; SWIFT_VERSION = 5.0; }; name = Debug; };
+ AAAAAAAAAAAAAAAAAAAAAAAE = { isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = be.leerpret.oefenen; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; TARGETED_DEVICE_FAMILY = 1; SWIFT_VERSION = 5.0; }; name = Release; };
+ };
+ rootObject = AAAAAAAAAAAAAAAAAAAAAAA1;
+}

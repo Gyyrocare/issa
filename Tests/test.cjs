@@ -1,0 +1,74 @@
+const assert=require("node:assert/strict"),fs=require("fs"),vm=require("vm");
+const json=name=>JSON.parse(fs.readFileSync("App/"+name+".json","utf8"));
+const db={words:json("words"),sentences:json("sentences"),course:json("course")};
+for(const [list,field,min] of [[db.words,"w",600],[db.sentences,"text",200]]) {
+    assert(list.length>=min);
+    assert.equal(new Set(list.map(o=>o[field].toLowerCase())).size,list.length);
+    assert(list.every(o=>o.source&&o.rule&&[1,2,3].includes(o.level)));
+    console.log(field,list.length);
+}
+const e={DATA:db}; vm.runInNewContext(fs.readFileSync("App/Engine.js","utf8"),e);
+for(let s=0;s<200;s++) assert(e.plan(s).every(i=>i>=0&&i<14));
+const kinds=new Set();
+for(let g=0;g<14;g++)for(let l=1;l<=3;l++)for(let i=0;i<250;i++) {
+    const q=e.exercise(g,l,db);
+    kinds.add(q.kind);
+    assert(q.prompt&&q.answer&&q.hint&&q.source,JSON.stringify(q));
+    if(q.choices.length) assert(q.choices.includes(q.answer)&&q.choices.length>=2);
+    if(q.kind==="order") assert.equal(q.items.slice().sort().join(" "),q.answer.split(" ").sort().join(" "));
+    if(g===5) assert.equal(q.face.replace("___",q.answer),q.audio);
+    if(q.kind==="number") assert(/^\d+$/.test(q.answer));
+    if(g===2||g===3) {
+        const [a,op,b,,c]=q.face.replace("□",q.answer).split(" ");
+        const calc={"+":+a + +b,"−":a-b,"×":a*b,":":a/b}[op];
+        assert.equal(calc,Number(c||q.answer));
+        assert(calc>=0&&calc<=100);
+    }
+    if(g===12) assert(/^(?:[1-9]|1[012]):(00|15|30|45)$/.test(q.answer));
+}
+console.log("10500 cards",...kinds);
+let state=e.startState();
+const q=e.exercise(0,1,db);
+for(let i=0;i<3;i++) e.record(state,q,0,false,0);
+assert.equal(state.stats[0].level,2);
+e.record(state,q,2,false,0);
+assert.equal(state.stats[0].level,1);
+for(const day of [1,3,7,14]){
+    assert.equal(state.queue[0].day,day);
+    const card=e.nextCard(state,-2,0,day,db,-1);
+    assert(card.review);
+    const call=answer=>JSON.parse(e.respond(JSON.stringify({action:"check",state,card,answer,mistakes:0,help:false,today:day})));
+    assert(!call("wrong").right);
+    state=call(q.answer).state;
+}
+assert.equal(state.queue.length,0);
+console.log("Scheduling and levels OK");
+// Simulate the app boundary. Only JSON can survive between calls.
+let current=e.startState();
+const covered=new Set();
+function send(action,fields){
+    const r=JSON.parse(e.respond(JSON.stringify({state:current,action,mode:-1,theme:-1,...fields})));
+    current=r.state;
+    return r;
+}
+for(let today=0;today<200;today++) {
+    for(let index=0;index<12;index++) {
+        const {card}=send("next",{today,index});
+        covered.add(card.game);
+        const wrong=index===5&&today%4===0;
+        if(wrong) {
+            assert(!send("check",{today,card,answer:"!"}).right);
+            assert(current.queue.some(r=>r.day===today+1&&JSON.stringify(r.card)===JSON.stringify(card)));
+        }
+        assert(send("check",{today,card,answer:card.answer,mistakes:wrong?2:0,help:wrong,seconds:34}).right);
+    }
+    send("finish",{today});
+    assert.equal(current.sessions,today+1);
+}
+assert.equal(covered.size,14);
+assert(current.readings.length);
+assert.equal(Object.values(current.stats).reduce((a,b)=>a+b.total,0),2400);
+assert.equal(send("finish",{today:201}).state.sessions,200);
+db.course.themes.push({title:"Test",source:"extra",cards:[["A","B","C","D","E","F"]]});
+assert.equal(send("next",{mode:9,theme:1,index:0,today:201}).card.answer,"C");
+console.log("200 sessions / 2400 responses / 14 games / new JSON theme OK");

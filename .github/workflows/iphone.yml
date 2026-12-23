@@ -1,0 +1,43 @@
+name: Leerpret iPhone
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Vérifier les exercices
+        run: node Tests/test.cjs
+      - name: Compiler pour iPhone
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project Leerpret.xcodeproj -target Leerpret -configuration Release -sdk iphoneos \
+            CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/ios" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Vérifier et emballer
+        run: |
+          set -euo pipefail
+          mkdir Payload
+          cp -R "$RUNNER_TEMP/ios/Leerpret.app" Payload/
+          app=Payload/Leerpret.app
+          for file in Engine.js words.json sentences.json course.json Leerpret Info.plist Assets.car; do
+            test -s "$app/$file"
+          done
+          plutil -lint "$app/Info.plist"
+          lipo -verify_arch arm64 "$app/Leerpret"
+          codesign --force --deep --sign - --timestamp=none "$app"
+          codesign --verify --deep --verbose=2 "$app"
+          zip -qry Leerpret.ipa Payload
+          unzip -tq Leerpret.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Leerpret-iPhone
+          path: Leerpret.ipa
+          if-no-files-found: error
