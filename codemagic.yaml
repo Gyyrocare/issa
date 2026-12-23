@@ -1,0 +1,36 @@
+workflows:
+  leerpret-ios:
+    name: Leerpret iPhone
+    instance_type: mac_mini_m2
+    max_build_duration: 18
+    environment:
+      xcode: latest
+      node: 22
+    scripts:
+      - name: Vérifier les exercices
+        script: |
+          node Tests/test.cjs
+      - name: Compiler pour iPhone
+        script: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project Leerpret.xcodeproj -target Leerpret -configuration Release -sdk iphoneos \
+            CONFIGURATION_BUILD_DIR="$CM_BUILD_DIR/build/ios" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Vérifier et emballer
+        script: |
+          set -euo pipefail
+          mkdir Payload
+          cp -R "$CM_BUILD_DIR/build/ios/Leerpret.app" Payload/
+          app=Payload/Leerpret.app
+          for file in Engine.js words.json sentences.json course.json Leerpret Info.plist Assets.car; do
+            test -s "$app/$file"
+          done
+          test "$(find "$app/Luisteren" -name '*.m4a' | wc -l | tr -d ' ')" = 30
+          plutil -lint "$app/Info.plist"
+          lipo -verify_arch arm64 "$app/Leerpret"
+          codesign --force --deep --sign - --timestamp=none "$app"
+          codesign --verify --deep --verbose=2 "$app"
+          zip -qry Leerpret.ipa Payload
+          unzip -tq Leerpret.ipa
+    artifacts:
+      - Leerpret.ipa
