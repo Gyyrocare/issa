@@ -1,0 +1,41 @@
+<!doctype html><html lang="nl-BE"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leerpret · Leesclub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9ed;font:600 18px system-ui;color:#17354b}main{max-width:740px;margin:auto;padding:16px}
+h1{font-size:30px;margin:12px 0}h2{font-size:22px}button{background:white;border:0;border-radius:16px;padding:15px 12px;box-shadow:0 3px #15304a20;min-height:50px;font:inherit;color:inherit;cursor:pointer}button:active{transform:translateY(2px)}button:disabled{opacity:.5}
+nav,header{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:12px 0}nav button{flex:1}
+.act{background:#ffcf50}.button{display:block;width:100%;margin:12px auto;text-align:left}.box{background:#046058;color:white;border-radius:22px;padding:16px;line-height:1.55}.box h2{margin:0 0 8px}article{padding:14px;background:white;border-radius:22px;line-height:1.65;font-size:23px;font-weight:500}article span{cursor:pointer;display:block;padding:4px 8px;border-radius:10px}article .guide{background:#fff0ac}small{color:#286447}footer{position:sticky;bottom:0;background:#fff9ed;padding:8px 0}progress{width:100%;accent-color:#046058}
+</style><main></main><script>
+const books=__BOOKS__,audio=__CLIPS__,root=document.querySelector('main'),voice=new Audio();
+let level=1,timed=false,b,start,elapsed,running=false,q,answers,options,readAgain,large=false,used=false;
+function button(label,fn,style=''){return '<button class="'+style+'" onclick="'+fn+'">'+label+'</button>'}
+function show(html){voice.pause();root.innerHTML='<header>'+button('🏠','home()')+'<h1>Leesclub</h1><span>🦉</span></header>'+html;window.scrollTo(0,0)}
+const words=book=>book.text.split(/\s+/).length;
+function home(){
+ running=false;
+ show('<nav>'+button('📖 Lezen','timed=false;home()',timed?'':'act')+button('⏱ Hardop','timed=true;home()',timed?'act':'')+'</nav><div class="box">'+(timed?'Lees hardop. Let op de punten en de komma’s. De klok stopt voor de vragen.':'Lees rustig. Wie doet wat? Waar en waarom?')+'</div><nav>'+['1 · kort','2 · langer','3 · extra'].map((l,i)=>button(l,'level='+(i+1)+';home()',level===i+1?'act':'')).join('')+'</nav>'+books.filter(x=>x.level===level).map(x=>button(x.title+'<br><small>'+words(x)+' woorden</small>','begin('+books.indexOf(x)+')','button')).join(''))
+}
+function passage(){
+ return '<article style="font-size:'+(large?29:23)+'px">'+b.text.split(/(?<=\.) /).map(x=>'<span onclick="guide(this)">'+x+'</span>').join('')+'</article>'
+}
+function guide(el){document.querySelectorAll('article span').forEach(x=>x.className='');el.className='guide'}
+function begin(i){b=books[i];elapsed=0;answers=[];q=0;used=false;read();start=performance.now();running=timed}
+function read(){show('<h2>'+b.title+'</h2>'+passage()+'<footer><nav>'+button('Aa','larger()')+(timed?button('Ⅱ <span id="time">0 s</span>','pause()'):'')+button('Klaar →','finish()','act')+'</nav></footer>')}
+function larger(){large=!large;document.querySelector('article').style.fontSize=(large?29:23)+'px'}
+function stop(){if(running)elapsed+=performance.now()-start;running=false}
+function pause(){stop();show(button('▶ Verder lezen','read();start=performance.now();running=true','button act'))}
+document.onvisibilitychange=()=>{if(document.hidden){voice.pause();if(running)pause()}};
+setInterval(()=>{if(running)document.querySelector('#time').innerText=Math.floor((elapsed+performance.now()-start)/1000)+' s'},200)
+function finish(){if(timed&&elapsed+performance.now()-start<1000)return;stop();ask()}
+function ask(){
+ const w=b.quiz[q]; options=[...w.choices];
+ for(let i=2;i>=1;i--){let j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]]}
+ show('<progress value="'+(q+1)+'" max="4"></progress><small>Vraag '+(q+1)+' / 4</small><h2>'+w.prompt+'</h2>'+options.map((a,i)=>button(a,'answer('+i+')','button')).join('')+button('📖 Lees nog eens','used=true;document.querySelector("aside").innerHTML=passage()')+'<aside></aside>')
+}
+function answer(i){const w=b.quiz[q],correct=options[i]===w.choices[0];answers.push(correct);q++;
+ show('<h2>'+(correct?'⭐ Goed zo!':'Het antwoord is: '+w.choices[0])+'</h2><div class="box">'+w.evidence+'</div>'+button(q<4?'Volgende →':'Mijn resultaat',q<4?'ask()':'result()','button act'))}
+function result(){
+ show('<h2>🌟 '+answers.filter(Boolean).length+' / 4</h2>'+(used?'<p>Je hebt de tekst opnieuw bekeken.</p>':'')+(timed?'<p>'+words(b)+' woorden in '+Math.ceil(elapsed/1000)+' seconden</p>':'')+'<div class="box">💡 '+b.word+' · '+b.meaning+'</div><p>Vertel in je eigen woorden wat er eerst gebeurde en hoe het afliep.</p>'+button('🎧 Luister','voice.src=audio[b.id];voice.play()','button')+button('Nog eens lezen','begin(books.indexOf(b))','button act')+button('Ander verhaal','home()','button'))
+}
+home()
+</script>
