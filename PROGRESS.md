@@ -5,3 +5,7 @@ Branche locale `feature/parcours-famille`. Les profils sont représentés par un
 La voix choisie par le parent est Nathalie avec Piper en néerlandais de Belgique. Les 207 enregistrements AAC comprennent 102 questions de compréhension, 80 cartes de prélecture et 25 consignes ou retours. La prélecture se fait en six interactions, avec un modèle pour les premières lettres. Les années suivantes sont des extensions, sans prétention de couverture complète du programme.
 
 Tests locaux du moteur, du projet Xcode, de la syntaxe Swift et du décodage des pistes. Démo audio testée dans Edge à 375 pixels, avec erreurs et corrections, refus du mauvais code, accès au bilan et persistance après rechargement. Pas de compilation Xcode, d’écoute humaine exhaustive ni de test matériel iPhone pour cette version. Aucune publication en ligne.
+
+## Compilation iPhone 1.1
+
+Branche feature/parcours-famille publiée sur accord du parent, commit 4fdfa20. La branche main reste inchangée. Après trois fermetures de Brave avant le lancement Codemagic, deux demandes GitHub Actions sont parties sur Mac ARM et Intel (51555401636 et 51555510953). En attente de machine. Garder l’IPA 1.0 séparé de la version famille. Le paquet produit doit être signé pour l’iPhone avant installation.
