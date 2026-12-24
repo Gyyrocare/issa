@@ -6,6 +6,12 @@ struct Play: View {
     @Environment(\.scenePhase) private var phase
     let card: Card
     @State private var answer = ""
+    @State private var duration = 0
+    @State private var repeats = 0
+    func replay(_ slow: Bool = false) {
+        if !correct { repeats += 1 }
+        school.say(speech, slow: slow)
+    }
     @State private var errors = 0
     @State private var help = false
     @State private var correct = false
@@ -36,13 +42,15 @@ struct Play: View {
         typing = false
         reading = false
         school.stopAudio()
-        if school.check(input, errors: errors, help: help, seconds: seconds) {
+        if school.check(input, errors: errors, help: help, seconds: seconds, repeats: repeats, duration: duration) {
+            if school.little { school.cue("yes") }
             correct = true
             wrong = false
         } else {
             errors += 1
             wrong = true
             if errors >= 2 { help = true }
+            if school.little { school.cue(help ? "help" : "retry") }
         }
     }
     var body: some View {
@@ -54,11 +62,13 @@ struct Play: View {
                 Spacer()
                 Text(school.course.games[card.game][0]).multilineTextAlignment(.center)
                 Spacer()
-                Button { school.say(speech) } label: {
+                Button { replay() } label: {
                     Image(systemName: "speaker.wave.2.fill").frame(width: 46,height: 46)
                 }.accessibilityLabel("Luister")
             }.foregroundStyle(pine)
-            if school.mode == -1 {
+            if school.little && school.mode != -2 {
+                ProgressView(value: Double(school.solved),total: 6).tint(pine)
+            } else if school.mode == -1 {
                 ProgressView(value: Double(min(school.elapsed,600)),total: 600).tint(pine)
             } else {
                 Text(school.mode == -2 ? "Nog \(school.due)" : "\(school.solved) van 10").foregroundStyle(pine)
@@ -82,10 +92,10 @@ struct Play: View {
                             .lineSpacing(6).multilineTextAlignment(.center).panel()
                     }
                     if !card.audio.isEmpty {
-                        Button("🔊  Luister nog eens") { school.say(speech) }.buttonStyle(Tile(bg: mint))
-                        if card.kind == "listen" {
-                            Button("🐢  Luister trager") { school.say(speech, slow: true) }.buttonStyle(Tile())
-                            if correct { Text(card.audio).font(.body).panel() }
+                        Button("🔊  Luister nog eens") { replay() }.buttonStyle(Tile(bg: mint))
+                        if card.kind == "listen" || school.little {
+                            Button("🐢  Luister trager") { replay(true) }.buttonStyle(Tile())
+                            if correct && !school.little { Text(card.audio).font(.body).panel() }
                         }
                         if school.noVoice && !correct {
                             Text("Geen Vlaamse stem. Kijk en oefen.").foregroundStyle(pine)
@@ -102,13 +112,13 @@ struct Play: View {
             }.scrollDismissesKeyboard(.interactively)
             if correct {
                 Text("Goed zo!  ⭐  "+card.answer).foregroundStyle(pine).lineLimit(3)
-                Button(school.finished ? "Klaar" : "Verder  →") { school.next() }.buttonStyle(Tile(bg: sun))
+                Button(school.little ? "➜" : (school.finished ? "Klaar" : "Verder  →")) { school.next() }.buttonStyle(Tile(bg: sun))
             } else {
                 if wrong { Text("Bijna! Probeer opnieuw.").foregroundStyle(ink) }
                 if help { Text(card.hint).font(.subheadline.bold()).foregroundStyle(pine) }
                 if errors >= 3 { Text("Kijk goed: "+card.answer).font(.callout.bold()) }
                 HStack {
-                    Button { help = true; typing = false } label: { Label("Tip", systemImage: "lightbulb") }
+                    Button { help = true; typing = false; if school.little { school.cue("help") } } label: { Label("Tip", systemImage: "lightbulb") }
                         .buttonStyle(Tile()).frame(width: 105)
                     if card.choices.isEmpty {
                         Button("Kijk na") { check(value) }
@@ -124,6 +134,7 @@ struct Play: View {
         }
         .onReceive(tick) { _ in
             guard phase == .active else { return }
+            if !correct { duration += 1 }
             if reading { seconds += 1 }
             if school.mode == -1 { school.elapsed += 1 }
         }
@@ -157,6 +168,15 @@ struct Play: View {
                 Button("+ 1") { amount += 1 }.buttonStyle(Tile(bg: sun)).disabled(amount>=99)
             }
             Button("Begin opnieuw") { amount = 0 }.frame(minHeight:44)
+        } else if card.kind == "little" {
+            HStack(spacing: 8) {
+                ForEach(card.choices,id: \.self) { option in
+                    Button { check(option) } label: {
+                        Text(option).font(.system(size: option.count > 1 ? 28 : 46, weight: .bold, design: .rounded))
+                            .lineLimit(1).minimumScaleFactor(0.5).frame(minHeight: 65)
+                    }.buttonStyle(Tile(bg: (correct || help) && option == card.answer ? .green.opacity(0.55) : .white))
+                }
+            }
         } else if !card.choices.isEmpty {
             ForEach(card.choices,id: \.self) { option in
                 Button(option) { check(option) }.buttonStyle(Tile(bg: correct && option==card.answer ? mint : .white))
@@ -183,7 +203,7 @@ struct Play: View {
                         Button(k==10 ? "Wis" : k==12 ? "⌫" : String(k%11)) {
                             if k==10 { answer="" }
                             else if k==12 { _ = answer.popLast() }
-                            else if answer.count<3 { answer += String(k%11) }
+                            else if answer.count<5 { answer += String(k%11) }
                         }.buttonStyle(Tile())
                     }
                 }

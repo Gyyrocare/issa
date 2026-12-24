@@ -9,6 +9,16 @@ struct Card: Codable {
     var review: Bool?
     var clip: String?
 }
+struct Attempt: Codable, Identifiable {
+    let id, session: UUID
+    let date: Date
+    let card: Card
+    var guesses: [String]
+    var solved, helped: Bool
+    var repeats, duration: Int
+    var errors: [String] { solved ? Array(guesses.dropLast()) : guesses }
+    var clean: Bool { solved && guesses.count == 1 && !helped }
+}
 struct Stats: Codable {
     let level, total, correct, streak: Int
 }
@@ -36,7 +46,7 @@ struct Response: Decodable {
 struct Request: Encodable {
     let action: String
     let state: ProgressData
-    let mode, index, today, theme: Int
+    let mode, index, today, theme, year: Int
     let card: Card?
     let answer: String
     let mistakes: Int
@@ -47,6 +57,7 @@ struct Course: Decodable {
     struct Theme: Decodable { let title: String }
     let games: [[String]]
     let themes: [Theme]
+    var voice: [String:String]?
 }
 
 @MainActor
@@ -66,7 +77,58 @@ final class School: ObservableObject {
     private let context = JSContext()!
     private var player: AVAudioPlayer?
     private let voice = AVSpeechSynthesizer()
-    private let store = "leerpret.progress.v1"
+    @Published private(set) var year = 2
+    @Published private(set) var history: [Attempt] = []
+    @Published private(set) var historyError = false
+    private var session = UUID()
+    private var attempt = UUID()
+    var little: Bool { year == 0 }
+    var games: [Int] {
+        little ? Array(15...18) : [14] + (year > 2 ? [19] : []) + Array(0...13)
+    }
+    private var store: String { year == 2 ? "leerpret.progress.v1" : "leerpret.progress.year.\(year)" }
+    private var historyURL: URL {
+        URL.applicationSupportDirectory.appendingPathComponent("attempts-\(year).json")
+    }
+    func select(_ track: Int) {
+        guard card == nil, [0,2,3,4].contains(track) else { return }
+        stopAudio()
+        year = track
+        UserDefaults.standard.set(track, forKey: "track")
+        if !little { UserDefaults.standard.set(year, forKey: "primary") }
+        progress = ProgressData()
+        history = []
+        historyError = false
+        do {
+            if let saved = UserDefaults.standard.data(forKey: store) {
+                progress = try JSONDecoder().decode(ProgressData.self, from: saved)
+            }
+        } catch { failed = true }
+        do {
+            if FileManager.default.fileExists(atPath: historyURL.path) {
+                history = try JSONDecoder().decode([Attempt].self, from: Data(contentsOf: historyURL))
+            }
+        } catch { historyError = true }
+        refresh()
+    }
+    var primary: Int { max(2, UserDefaults.standard.integer(forKey: "primary")) }
+    private func log(_ input: String, _ correct: Bool, _ help: Bool, _ repeats: Int, _ duration: Int) {
+        guard let card, !historyError else { return }
+        if history.first?.id != attempt {
+            history.insert(Attempt(id: attempt, session: session, date: Date(), card: card,
+                                   guesses: [], solved: false, helped: false, repeats: 0, duration: 0), at: 0)
+            if history.count > 3000 { history.removeLast() }
+        }
+        history[0].guesses.append(input)
+        history[0].solved = correct
+        history[0].helped = history[0].helped || help
+        history[0].repeats = repeats
+        history[0].duration = duration
+        do {
+            try FileManager.default.createDirectory(at: URL.applicationSupportDirectory, withIntermediateDirectories: true)
+            try JSONEncoder().encode(history).write(to: historyURL, options: [.atomic, .completeFileProtection])
+        } catch { historyError = true }
+    }
     private let calendar = Calendar(identifier: .gregorian)
     var today: Int {
         let local = calendar.dateComponents([.year,.month,.day], from: Date())
@@ -96,10 +158,7 @@ final class School: ObservableObject {
             context.setObject(String(decoding: contents, as: UTF8.self), forKeyedSubscript: "payload" as NSString)
             context.evaluateScript("var DATA = JSON.parse(payload)")
             context.evaluateScript(String(decoding: try file("Engine","js"), as: UTF8.self))
-            if let saved = UserDefaults.standard.data(forKey: store) {
-                progress = try JSONDecoder().decode(ProgressData.self, from: saved)
-            }
-            refresh()
+            select(UserDefaults.standard.object(forKey: "track") as? Int ?? 2)
         } catch { failed = true }
     }
     func refresh() { due = progress.queue.filter { $0.day <= today }.count }
@@ -108,7 +167,7 @@ final class School: ObservableObject {
                       help: Bool = false, seconds: Int = 0) -> Response? {
         do {
             let req = Request(action: action, state: progress, mode: mode, index: solved,
-                              today: today, theme: theme, card: card, answer: answer,
+                              today: today, theme: theme, year: year, card: card, answer: answer,
                               mistakes: errors, help: help, seconds: seconds)
             let json = String(decoding: try JSONEncoder().encode(req), as: UTF8.self)
             guard let raw = context.objectForKeyedSubscript("respond")?.call(withArguments: [json])?.toString(),
@@ -123,6 +182,7 @@ final class School: ObservableObject {
         } catch { failed = true; return nil }
     }
     func start(_ game: Int, theme: Int = -1) {
+        session = UUID()
         mode = game
         self.theme = theme
         solved = 0
@@ -130,12 +190,13 @@ final class School: ObservableObject {
         done = false
         next()
     }
-    func check(_ input: String, errors: Int, help: Bool, seconds: Int) -> Bool {
+    func check(_ input: String, errors: Int, help: Bool, seconds: Int, repeats: Int, duration: Int) -> Bool {
         let correct = call("check", answer: input, errors: errors, help: help, seconds: seconds)?.right == true
+        if !failed { log(input, correct, help, repeats, duration) }
         if correct { solved += 1 }
         return correct
     }
-    var finished: Bool { mode == -1 ? elapsed >= 600 && solved >= 1 : (mode == -2 ? due == 0 : solved >= 10) }
+    var finished: Bool { mode == -1 ? (little ? solved >= 6 : elapsed >= 600 && solved >= 1) : (mode == -2 ? due == 0 : solved >= (little ? 6 : 10)) }
     func next() {
         stopAudio()
         if finished {
@@ -144,6 +205,7 @@ final class School: ObservableObject {
             done = true
             return
         }
+        attempt = UUID()
         card = call("next")?.card
         serial += 1
     }
@@ -158,9 +220,12 @@ final class School: ObservableObject {
         player = nil
         voice.stopSpeaking(at: .immediate)
     }
-    func say(_ text: String, slow: Bool = false) {
+    func cue(_ name: String) {
+        if let text = course.voice?[name] { say(text, recordingID: name) }
+    }
+    func say(_ text: String, slow: Bool = false, recordingID: String? = nil) {
         stopAudio()
-        if let clip = card?.clip, card?.audio == text,
+        if let clip = recordingID ?? (card?.audio == text ? card?.clip : nil),
            let url = Bundle.main.url(forResource: clip, withExtension: "m4a", subdirectory: "Luisteren"),
            let recording = try? AVAudioPlayer(contentsOf: url) {
             recording.enableRate = true

@@ -40,8 +40,8 @@ struct LeerpretApp: App {
                         Text("🌟").font(.system(size: 90))
                         Text("Goed gedaan!").font(.largeTitle.bold())
                         Text("\(school.solved) opdrachten klaar")
-                        Button("Naar huis") { school.home() }.buttonStyle(Tile(bg: sun))
-                    }.padding()
+                        Button("🏠  Naar huis") { school.home() }.buttonStyle(Tile(bg: sun))
+                    }.padding().onAppear { if school.little { school.cue("done") } }
                 } else if let card = school.card {
                     Play(card: card).id(school.serial)
                 } else { Home() }
@@ -69,11 +69,25 @@ struct Home: View {
                 HStack {
                     Text("Leerpret").font(.system(.largeTitle, design: .rounded, weight: .black))
                     Spacer()
-                    Button { parents = true } label: {
-                        Image(systemName: "person.2.fill").frame(width: 46, height: 46)
+                    Button { school.stopAudio(); parents = true } label: {
+                        Image(systemName: "lock.fill").frame(width: 46, height: 46)
                             .background(.white, in: Circle())
                     }.accessibilityLabel("Voor ouders")
                 }
+                HStack {
+                    Button("🐰  5 jaar") {
+                        school.select(0)
+                        school.cue("hello")
+                    }.buttonStyle(Tile(bg: school.little ? mint : .white))
+                    Button("🦉  Leerjaar \(school.primary)") {
+                        school.select(school.primary)
+                    }.buttonStyle(Tile(bg: school.little ? .white : mint))
+                }
+                if school.little {
+                    Button { school.start(-1) } label: {
+                        Text("🐰   ▶").font(.system(size: 56))
+                    }.buttonStyle(Tile(bg: sun)).accessibilityLabel("Start")
+                } else {
                 VStack(alignment: .leading, spacing: 15) {
                     HStack {
                         VStack(alignment: .leading, spacing: 6) {
@@ -94,12 +108,13 @@ struct Home: View {
                         school.start(-1)
                     }.buttonStyle(Tile(bg: sun))
                 }.foregroundStyle(.white).panel(pine)
+                }
                 if school.due > 0 {
                     Button("🔁  Nog eens oefenen · \(school.due)") { school.start(-2) }.buttonStyle(Tile(bg: mint))
                 }
                 Text("Vrij spelen").font(.title2.bold())
                 LazyVGrid(columns: [GridItem(.flexible()),GridItem(.flexible())], spacing: 14) {
-                    ForEach(school.course.games.indices,id: \.self) { i in
+                    ForEach(school.games,id: \.self) { i in
                         let g = school.course.games[i]
                         Button {
                             if i == 9 && school.course.themes.count > 1 { themes = true }
@@ -114,6 +129,7 @@ struct Home: View {
                 }
             }.padding(18)
         }
+        .onAppear { if school.little { school.cue("hello") } }
         .sheet(isPresented: $parents) { Parents().environment(\.locale,Locale(identifier:"fr_BE")) }
         .confirmationDialog("Kies een thema",isPresented: $themes) {
             ForEach(school.course.themes.indices,id: \.self) { i in
@@ -126,19 +142,125 @@ struct Home: View {
 
 struct Parents: View {
     @EnvironmentObject var school: School
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.dismiss) private var dismiss
+    @State private var digits = ""
+    @State private var unlocked = false
+    @State private var invalid = false
+
+    var body: some View {
+        Group {
+            if unlocked {
+                Report()
+            } else {
+                VStack(spacing: 20) {
+                    Image(systemName: "lock.fill").font(.largeTitle).foregroundStyle(pine)
+                    Text("Espace parents").font(.title.bold())
+                    Text(String(repeating: "● ", count: digits.count) + String(repeating: "○ ", count: 4-digits.count))
+                        .font(.title)
+                    Text(invalid ? "Code incorrect" : "Entrez votre code").foregroundStyle(ink)
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 12) {
+                        ForEach(["1","2","3","4","5","6","7","8","9","✕","0","⌫"], id: \.self) { key in
+                            Button(key) { enter(key) }.buttonStyle(Tile()).font(.title2.bold())
+                        }
+                    }.frame(maxWidth: 330)
+                }.padding().frame(maxWidth: .infinity, maxHeight: .infinity).background(cream)
+            }
+        }
+        .onChange(of: phase) { _, value in
+            if value != .active { unlocked = false; digits = ""; school.stopAudio() }
+        }
+        .onDisappear { unlocked = false; digits = ""; school.stopAudio() }
+    }
+
+    private func enter(_ key: String) {
+        invalid = false
+        if key == "✕" { dismiss(); return }
+        if key == "⌫" { _ = digits.popLast(); return }
+        digits += key
+        if digits.count == 4 {
+            unlocked = digits == "0000"
+            invalid = !unlocked
+            digits = ""
+        }
+    }
+}
+
+struct Report: View {
+    @EnvironmentObject var school: School
     @Environment(\.dismiss) var dismiss
+    @State private var period = 0
+    var rows: [Attempt] {
+        let list = school.history
+        if period == 0 { return Array(list.prefix { $0.session == list.first?.session }) }
+        if period == 1 {
+            let since = Calendar.current.date(byAdding: .day, value: -6, to: Calendar.current.startOfDay(for: Date())) ?? Date()
+            return list.filter { $0.date >= since }
+        }
+        return list
+    }
+    var overview: some View {
+        let list = rows
+        let missed = list.filter { !$0.errors.isEmpty }
+        let clean = list.filter { $0.clean }.count
+        let listening = list.filter { $0.card.clip != nil }
+        let duration = list.reduce(0) { $0 + $1.duration }
+        let topics = Dictionary(grouping: missed, by: { $0.card.game })
+        return Group {
+            Section("Profil et année de jeu") {
+                Picker("Parcours actif", selection: Binding(get: { school.year }, set: { school.select($0) })) {
+                    Text("🐰 5 ans").tag(0)
+                    Text("🦉 2e").tag(2)
+                    Text("🦉 3e").tag(3)
+                    Text("🦉 4e").tag(4)
+                }.pickerStyle(.segmented)
+                Text("Le parcours choisi reste actif après fermeture. Chaque année garde ses résultats.").font(.footnote)
+                Picker("Période", selection: $period) {
+                    Text("Dernière séance").tag(0)
+                    Text("7 jours").tag(1)
+                    Text("Historique").tag(2)
+                }.pickerStyle(.segmented)
+            }
+            if school.historyError { Text("Historique indisponible. Vérifiez le stockage de l’iPhone.").foregroundStyle(.red) }
+            if list.isEmpty {
+                Text("Aucune réponse enregistrée pour cette période.")
+            } else {
+                Section("Bilan de la période") {
+                    LabeledContent("Questions tentées", value: "\(list.count)")
+                    LabeledContent("Du premier coup sans indice", value: "\(clean * 100 / list.count) %")
+                    LabeledContent("Corrigées après erreur", value: "\(missed.filter { $0.solved }.count) sur \(missed.count)")
+                    LabeledContent("Avec indice", value: "\(list.filter { $0.helped }.count)")
+                    LabeledContent("Temps de réponse cumulé", value: "\(duration/60) min \(duration%60) s")
+                    if !listening.isEmpty {
+                        LabeledContent("Audio réussi sans aide", value: "\(listening.filter { $0.clean }.count) sur \(listening.count)")
+                        LabeledContent("Réécoutes", value: "\(listening.reduce(0) { $0 + $1.repeats })")
+                    }
+                }
+                Section("Questions avec erreur · \(missed.count)") {
+                    if missed.isEmpty { Text("Aucune erreur sur la période.").foregroundStyle(pine) }
+                    ForEach(topics.keys.sorted(by: { (topics[$0]?.count ?? 0) > (topics[$1]?.count ?? 0) }), id: \.self) { game in
+                        Text("\(school.course.games[game][2]) · \(topics[game]?.count ?? 0)").foregroundStyle(pine)
+                    }
+                    ForEach(missed) { entry in
+                        Mistake(entry: entry)
+                    }
+                }
+            }
+        }
+    }
     var body: some View {
         NavigationStack {
             List {
-                Section("Parcours") {
+                overview
+                Section("Parcours complet") {
                     Text("\(school.progress.sessions) séances sur 200")
                     Text("\(school.due) révisions à faire aujourd’hui")
-                    Text("Une séance dure dix minutes, plus le temps de finir la question. Après trois réussites sans aide, le niveau monte. Après deux erreurs sur une question, le niveau baisse à la suivante du même jeu.")
-                    Text("Les données restent sur cet iPhone. Les exercices aidés ou corrigés reviennent à 1, 3, 7 et 14 jours.")
+                    Text("Six questions pour le lapin, dix minutes pour le hibou en séance quotidienne. Après trois réussites sans aide, le niveau monte. Après deux erreurs sur une question, le niveau baisse à la suivante du même jeu.")
+                    Text("Historique local des 3 000 dernières questions par parcours depuis la mise à jour. Les exercices aidés ou corrigés reviennent à 1, 3, 7 et 14 jours.")
                     if school.noVoice { Text("Installez une voix néerlandaise de Belgique dans les réglages d’accessibilité de l’iPhone.") }
                 }
-                Section("Réussites sans aide") {
-                    ForEach(school.course.games.indices,id: \.self) { i in
+                Section("Réussites sans aide depuis le début") {
+                    ForEach(school.games,id: \.self) { i in
                         let g = school.course.games[i]
                         VStack(alignment: .leading) {
                             Text(g[2])
@@ -154,7 +276,7 @@ struct Parents: View {
                         Text("\(school.date(r.day)) · \(school.course.games[r.card.game][2])")
                     }
                 }
-                Section("Lecture à voix haute") {
+                if !school.little { Section("Lecture à voix haute") {
                     Text("Écoutez la lecture et vérifiez sa précision. À 60 secondes ou moins, proposez un autre texte. Sinon, relisez tranquillement. Le minuteur est facultatif.")
                     ForEach(school.progress.readings.indices,id: \.self) { i in
                         let r = school.progress.readings[i]
@@ -164,9 +286,32 @@ struct Parents: View {
                         }
                     }
                 }
+                }
             }
             .navigationTitle("Espace parents")
             .toolbar { Button("Fermer") { dismiss() } }
         }
+    }
+}
+
+struct Mistake: View {
+    @EnvironmentObject var school: School
+    let entry: Attempt
+    var body: some View {
+        let c = entry.card
+        VStack(alignment: .leading, spacing: 6) {
+            Text(entry.date.formatted(date: .abbreviated, time: .shortened)).font(.caption)
+            Text(school.course.games[c.game][2] + " · " + (entry.solved ? "Corrigée" : "À reprendre")).foregroundStyle(pine)
+            Text(c.prompt + " " + c.face)
+            if c.kind == "count" { Text("\(c.items[0]) dizaines et \(c.items[1]) unités") }
+            if c.kind == "order" { Text(c.items.joined(separator: " · ")) }
+            if !c.audio.isEmpty {
+                Text(c.audio).font(.body)
+                Button("🔊 Réécouter") { school.say(c.audio, recordingID: c.clip) }.buttonStyle(.borderless)
+            }
+            Text("Essais · " + entry.errors.joined(separator: " → ")).foregroundStyle(.red)
+            Text("Réponse · " + c.answer).foregroundStyle(pine)
+            if c.kind == "little" { Text(c.hint) }
+        }.padding(.vertical, 6)
     }
 }
