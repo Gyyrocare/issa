@@ -71,7 +71,7 @@ final class Library: ObservableObject {
             if let data = UserDefaults.standard.data(forKey: key) {
                 entries = try JSONDecoder().decode([ReadLog].self,from: data)
             }
-        } catch { error = true }
+        } catch { self.error = true }
     }
     func save(_ entry: ReadLog) {
         guard !error, !key.isEmpty else { return }
@@ -79,7 +79,7 @@ final class Library: ObservableObject {
         else { entries.insert(entry,at:0) }
         entries = Array(entries.prefix(400))
         do { UserDefaults.standard.set(try JSONEncoder().encode(entries),forKey:key) }
-        catch { error = true }
+        catch { self.error = true }
     }
 }
 
