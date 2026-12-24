@@ -43,7 +43,7 @@ struct Play: View {
         reading = false
         school.stopAudio()
         if school.check(input, errors: errors, help: help, seconds: seconds, repeats: repeats, duration: duration) {
-            if school.little { school.cue("yes") }
+            if school.little { school.cue(card.game == 17 ? "goed_" + card.hint : "yes") }
             correct = true
             wrong = false
         } else {
@@ -91,6 +91,12 @@ struct Play: View {
                         Text(card.face).font(card.face.count < 4 ? .system(size: 44,weight: .bold) : .title3.bold())
                             .lineSpacing(6).multilineTextAlignment(.center).panel()
                     }
+                    if (card.game == 16 || card.game == 18) && (card.level == 1 || help) {
+                        HStack(spacing: 0) {
+                            Text(String(card.hint.prefix(1))).foregroundStyle(pine).background(sun)
+                            Text(String(card.hint.dropFirst()))
+                        }.font(.system(size: 36, weight: .bold, design: .rounded))
+                    }
                     if !card.audio.isEmpty {
                         Button("🔊  Luister nog eens") { replay() }.buttonStyle(Tile(bg: mint))
                         if card.kind == "listen" || school.little {
@@ -111,7 +117,7 @@ struct Play: View {
                 }.padding(.vertical, 8)
             }.scrollDismissesKeyboard(.interactively)
             if correct {
-                Text("Goed zo!  ⭐  "+card.answer).foregroundStyle(pine).lineLimit(3)
+                Text("Goed zo!  ⭐  " + (school.little ? card.hint : card.answer)).foregroundStyle(pine).lineLimit(3)
                 Button(school.little ? "➜" : (school.finished ? "Klaar" : "Verder  →")) { school.next() }.buttonStyle(Tile(bg: sun))
             } else {
                 if wrong { Text("Bijna! Probeer opnieuw.").foregroundStyle(ink) }

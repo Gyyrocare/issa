@@ -1,6 +1,6 @@
 # Leerpret pour iPhone
 
-Application autonome pour le 2e leerjaar. Interface SwiftUI, synthèse vocale AVFoundation en nl-BE et exercices JavaScriptCore embarqués. Aucun service en ligne, compte, dépendance de compilation externe ou photo scolaire. Les progrès sont enregistrés dans les préférences locales d’un seul profil.
+Application autonome pour la maternelle et la 2e à la 4e primaire. Interface SwiftUI, synthèse vocale AVFoundation en nl-BE et exercices JavaScriptCore embarqués. Aucun service en ligne, compte, dépendance de compilation externe ou photo scolaire. Les progrès sont séparés par parcours. La 2e primaire conserve la sauvegarde initiale.
 
 ## Ouvrir sur Mac
 
@@ -18,7 +18,7 @@ xcodebuild -project Leerpret.xcodeproj -target Leerpret -configuration Debug -sd
 - **Vrij spelen** ouvre une série libre de dix exercices. **Nog eens oefenen** apparaît quand des rappels sont dus. Les exercices ratés reviennent à J+1, 3, 7 et 14. Après une nouvelle erreur, le calendrier repart de ce jour. Les retards laissent au moins une journée entre deux rappels.
 - Dans l’horloge, faire glisser la petite aiguille depuis le centre ou la grande depuis le bord. Les boutons règlent chaque aiguille séparément. Pour les cartes de mots et de nombres, toucher les éléments dans l’ordre.
 - La dictée nécessite une voix néerlandaise de Belgique installée sur l’iPhone. Sans cette voix, le mot est visible et la réponse est comptée comme aidée. Le minuteur de lecture est facultatif. Il mesure le temps déclaré et la question vérifie la compréhension. Le parent évalue la prononciation.
-- L’icône des deux personnes ouvre le bilan en français. Les références comme H7 identifient les supports pédagogiques privés. « complément » indique une extension. Les exemples sont originaux.
+- Le cadenas ouvre le bilan parental en français. Le code fixe est un simple contrôle d’accès familial. Les références comme H7 identifient les supports pédagogiques privés. « complément » indique une extension. Les exemples sont originaux.
 
 ## Modifier le contenu
 
@@ -34,7 +34,7 @@ Les fichiers App/words.json et App/sentences.json indexent le contenu par règle
 }
 ```
 
-Chaque carte contient dans l’ordre une image Unicode, une question, la bonne réponse, deux distracteurs et un indice. Les choix sont mélangés. Conserver l’ordre des quinze jeux car les statistiques utilisent leur position. Les nouvelles mécaniques nécessitent une adaptation du moteur.
+Chaque carte contient dans l’ordre une image Unicode, une question, la bonne réponse, deux distracteurs et un indice. Les choix sont mélangés. Conserver l’ordre des vingt jeux car les statistiques utilisent leur position. Les nouvelles mécaniques nécessitent une adaptation du moteur.
 
 ## Vérifier
 
@@ -44,6 +44,14 @@ Sur iPhone, vérifier le son nl-BE en mode avion, la saisie avec le clavier née
 
 ## Compréhension orale
 
-Luister goed utilise 30 enregistrements synthétisés localement avec [Piper, Nathalie medium nl_BE](https://huggingface.co/rhasspy/piper-voices/blob/main/nl/nl_BE/nathalie/medium/MODEL_CARD). La fiche indique CC0 pour le corpus source. Seuls les extraits AAC générés sont inclus. Le modèle et le moteur Piper ne sont pas distribués avec le jeu.
+Luister goed utilise 102 enregistrements synthétisés localement avec [Piper, Nathalie medium nl_BE](https://huggingface.co/rhasspy/piper-voices/blob/main/nl/nl_BE/nathalie/medium/MODEL_CARD). La fiche indique CC0 pour le corpus source. Seuls les extraits AAC générés sont inclus. Le modèle et le moteur Piper ne sont pas distribués avec le jeu.
 
-Les dix exercices par niveau vont du repérage de détails à la compréhension de petites histoires. Le bouton tortue rejoue le son à 80 %. La question écrite est disponible comme indice et la transcription complète après réussite. Les autres jeux gardent la synthèse vocale iOS.
+Les exercices par niveau vont du repérage de détails à la compréhension de petites histoires. Le bouton tortue rejoue le son à 80 %. La question écrite est disponible comme indice et la transcription complète après réussite. La dictée et les jeux de langue initiaux gardent la synthèse vocale iOS.
+
+## Parcours famille
+
+Le lapin propose six questions par séance. Les 80 cartes portent sur 20 mots illustrés, leur initiale, leurs rimes et leur forme écrite. Le modèle écrit disparaît après le premier niveau et revient avec l’aide. Les consignes et les retours parlés sont inclus. Le hibou propose en 2e les 30 écoutes initiales et 24 nouvelles questions. La 3e et la 4e ajoutent chacune 24 questions sur huit récits et des calculs générés, dont des problèmes en deux étapes et des fractions en 4e. Ces extensions ne couvrent pas tout le programme scolaire.
+
+Le sélecteur parental active le parcours et son historique. L’application garde localement les 3 000 dernières questions tentées par parcours, avec les réponses saisies. Le taux de réussite sans aide exclut les corrections et les indices. Les réécoutes sont comptées séparément. Le temps cumulé est mesuré au premier plan jusqu’au dernier essai de chaque question. Une séance débute à chaque lancement de série. Les erreurs anciennes ne sont pas reconstituées. Le retour en arrière-plan verrouille le bilan.
+
+Pour produire une démonstration autonome des activités audio, lancer `node Tests/demo.cjs Leerpret-Famille.html`. La démo utilise le même moteur et les mêmes enregistrements. Ses séries de six questions et ses résultats restent dans le navigateur, sans synchronisation avec l’iPhone.

@@ -1,0 +1,7 @@
+# Leerpret 1.1 · Parcours famille
+
+Branche locale `feature/parcours-famille`. Les profils sont représentés par un lapin et un hibou. Aucun prénom ni aucune photo de famille dans le projet. En 2e, réutilisation de la clé de sauvegarde existante. Les autres parcours ont chacun leur progression, leurs rappels et leur historique local. Le code parental est fixe comme demandé. La limite de 3 000 questions par parcours borne la taille du journal.
+
+La voix choisie par le parent est Nathalie avec Piper en néerlandais de Belgique. Les 207 enregistrements AAC comprennent 102 questions de compréhension, 80 cartes de prélecture et 25 consignes ou retours. La prélecture se fait en six interactions, avec un modèle pour les premières lettres. Les années suivantes sont des extensions, sans prétention de couverture complète du programme.
+
+Tests locaux du moteur, du projet Xcode, de la syntaxe Swift et du décodage des pistes. Démo audio testée dans Edge à 375 pixels, avec erreurs et corrections, refus du mauvais code, accès au bilan et persistance après rechargement. Pas de compilation Xcode, d’écoute humaine exhaustive ni de test matériel iPhone pour cette version. Aucune publication en ligne.

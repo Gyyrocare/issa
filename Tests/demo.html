@@ -1,0 +1,48 @@
+<!doctype html><html lang="nl-BE"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Leerpret · Luisteratelier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9ed;color:#15304a;font:600 18px system-ui}main{max-width:620px;margin:0 auto;padding:18px}nav,section{display:flex;align-items:center;gap:12px}nav{justify-content:space-between;margin-bottom:24px}section>*{flex:1}button{background:white;border:0;border-radius:20px;box-shadow:0 4px #15304a1c;color:inherit;padding:15px 10px;font:inherit;cursor:pointer;min-height:54px;min-width:0}button:active{transform:translateY(3px)}button:focus-visible{outline:3px solid #095}h1{font-size:30px;letter-spacing:-1px;margin:0}h2{font-size:24px}article{padding:22px;border-radius:26px;background:#046058;color:white;margin:20px 0;text-align:center}article button,.go{background:#ffcf50;color:#15304a;width:100%}.is{background:#c9f3dc}.pic{font-size:48px;display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.full{display:block;width:100%;margin:12px auto}.center{text-align:center}.little button{font-size:clamp(23px,6.8vw,40px);padding:22px 4px}.badge,small{font-size:14px;opacity:.85}.pad{max-width:310px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px auto}.bad{background:#ffe0db}.good{background:#9befbe}.entry{background:white;padding:16px;border-radius:20px;margin-top:12px;line-height:1.55}.entry b{color:#046058}progress{width:100%;accent-color:#057b63}p{line-height:1.45}
+</style><main></main><script>
+const DATA=__DATA__,sounds=__SOUNDS__;
+__ENGINE__
+const el=document.querySelector('main'),player=new Audio();
+let year=2,game=14,index=0,card,tries,entry,session,pin,locked=true,historyList=[],saved=true,started;
+try{historyList=JSON.parse(localStorage.getItem('leerpret.demo')||'[]')}catch{saved=false}
+function speak(k,slow=false){player.pause();player.src='data:audio/mp4;base64,'+sounds[k];player.playbackRate=slow?.8:1;player.play().catch(()=>{})}
+function btn(label,fn,cls=''){return '<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'}
+function frame(html){player.pause();el.innerHTML='<nav>'+btn('🏠','home()')+'<h1>Leerpret</h1>'+btn('🔒','gate()')+'</nav>'+html}
+function tabs(fn){return '<section>'+[0,2,3,4].map(y=>btn(y?'🦉 '+y+'e':'🐰 5',fn+'('+y+')',y===year?'is':'')).join('')+'</section>'}
+function home(y=year){year=y;locked=true;frame(tabs('home')+'<article><span class="pic">'+(year?'🦉':'🐰')+'</span><h2>'+(year?'Luister goed · leerjaar '+year:'Speel met woorden')+'</h2>'+btn('▶ &nbsp; '+(year?'Luister mee':'Start'),'start(-1)')+'</article>'+(year?'':'<div class="grid">'+[15,16,17,18].map(g=>btn('<span class="pic">'+DATA.course.games[g][1]+'</span>'+DATA.course.games[g][0],'start('+g+')')).join('')+'</div>')+'<p class="center badge">Luisteratelier · 6 vragen</p>');if(!year)speak('hello')}
+function start(g){game=year?14:g;session=Date.now();index=0;next()}
+function next(){
+ if(index===6){frame('<article><span class="pic">🌟</span><h2>Goed gedaan!</h2>'+btn('🏠','home()')+'</article>');speak('done');return}
+ let s=startState();s.recent=historyList.filter(x=>x.year===year).slice(0,6).map(x=>key(x.c));
+ for(let g of [14,15,16,17,18])s.stats[g]={level:1+Math.floor(index/2)};
+ repeats=0;card=nextCard(s,game,index,0,DATA,-1,year);tries=[];entry=null;started=Date.now();
+ frame('<progress max="6" value="'+index+'"></progress><article><small>'+(index+1)+' / 6</small><span class="pic">'+(card.face||'👂')+'</span><h2>'+card.prompt+'</h2>'+([16,18].includes(card.game)&&card.level===1?'<p>'+card.hint+'</p>':'')+'<section>'+btn('🔊','again(false)')+btn('🐢','again(true)')+'</section></article><div id="options" class="'+(year?'':'little')+'">'+(year?'':'<section>')+card.choices.map((o,i)=>btn(o,'guess('+i+')',year?'full':'')).join('')+(year?'':'</section>')+'</div><div id="feedback" class="center"></div>');speak(card.clip)
+}
+let repeats=0;
+function again(slow){repeats++;speak(card.clip,slow)}
+function guess(i){
+ if(entry?.ok)return;
+ let v=card.choices[i],ok=v===card.answer;tries.push(v);
+ if(!entry){entry={year,session,c:card,date:Date.now(),tries};historyList.unshift(entry);historyList.length=Math.min(3000,historyList.length)}
+ Object.assign(entry,{ok,repeats,seconds:Math.round((Date.now()-started)/1000)});
+ try{localStorage.setItem('leerpret.demo',JSON.stringify(historyList))}catch{saved=false}
+ let buttons=el.querySelectorAll('#options button'),feedback=el.querySelector('#feedback');
+ buttons[i].classList.add(ok?'good':'bad');
+ if(ok){index++;repeats=0;feedback.innerHTML='<p>⭐ '+(year?card.audio:card.hint)+'</p>'+btn('➜','next()','go');speak(card.game===17?'goed_'+card.hint:'yes')}
+ else{feedback.innerHTML='<p>Bijna! ↻</p>';if(tries.length>=2)buttons[card.choices.indexOf(card.answer)].classList.add('good');speak(tries.length>=2?'help':'retry')}
+}
+function gate(msg='Code parents'){locked=true;pin='';frame('<div class="center"><h2>'+msg+'</h2><p id="dots">○ ○ ○ ○</p><div class="pad">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'✕'].map(k=>btn(k,'digit(this.innerText)')).join('')+'</div></div>')}
+function digit(k){if(k==='✕')return home();pin=k==='⌫'?pin.slice(0,-1):pin+k;el.querySelector('#dots').innerText='● '.repeat(pin.length)+'○ '.repeat(4-pin.length);if(pin.length===4){if(pin!=='0000')return gate('Code incorrect');locked=false;report(year)}}
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function report(y,all=false){
+ if(locked)return gate();year=y;
+ let list=historyList.filter(x=>x.year===year);if(!all)list=list.filter(x=>x.session===list[0]?.session);
+ let bad=list.filter(x=>!x.ok||x.tries.length>1);
+ frame(tabs('report')+'<h2>Espace parents</h2><section>'+btn('Dernière séance','report(year)',all?'':'is')+btn('Historique','report(year,true)',all?'is':'')+'</section><article><h2>'+(list.length-bad.length)+' / '+list.length+' du premier coup</h2>'+bad.filter(x=>x.ok).length+' corrigées · '+list.reduce((a,x)=>a+x.repeats,0)+' réécoutes</article><small>Essai audio · '+(saved?'Données de ce navigateur uniquement':'Données temporaires')+'</small>'+bad.map(x=>'<div class="entry">'+esc(x.c.audio)+'<br>Essais · '+esc(x.tries.slice(0,x.ok?-1:undefined).join(' → '))+'<br><b>Réponse · '+esc(x.c.answer)+'</b><br>'+(x.ok?'Corrigée':'À reprendre')+' · '+new Date(x.date).toLocaleDateString('fr-BE')+btn('🔊','listenEntry('+historyList.indexOf(x)+')','full')+'</div>').join(''))
+}
+function listenEntry(i){if(!locked)speak(historyList[i].c.clip)}
+document.onvisibilitychange=()=>{if(document.hidden){player.pause();if(!locked)gate()}};
+home()
+</script>

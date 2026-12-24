@@ -232,7 +232,9 @@ function nextCard(state,mode,index,today,db,theme,year=2) {
         const recent=state.recent.slice(0,6).join("|");
         const fresh=pool.filter(o=>!recent.includes(o.story||o.word));
         const available=fresh.length?fresh:pool;
-        const ranked=available.filter(o=>!o.level||o.level===level);
+        // Keep earlier comprehension skills in rotation after a level increase.
+        const target=game===14 && stat && stat.total%3===2 ? int(1,level) : level;
+        const ranked=available.filter(o=>!o.level||o.level===target);
         const c=pick(ranked.length?ranked:available);
         const subset=game===14?{listening:[c]}:{little:[c]};
         return exercise(game,c.level||level,{...db,course:{...db.course,...subset}},theme,year);

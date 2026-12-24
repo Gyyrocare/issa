@@ -89,7 +89,7 @@ console.log("200 sessions / 2400 responses / 15 games / new JSON theme OK");
 
 const {listening,little,voice}=db.course;
 const names=[...little,...listening].map(o=>o.id).concat(Object.keys(voice));
-assert.equal(names.length,187);
+assert.equal(names.length,207);
 assert.equal(new Set(names).size,names.length);
 for(const id of names) assert(fs.statSync("App/Luisteren/"+id+".m4a").size>4000);
 for(const c of little.concat(listening)) assert.equal(new Set(c.choices).size,3);
@@ -106,4 +106,4 @@ for(const year of [0,2,3,4]){
     assert(state.stats[year===0?18:14].total>=80);
     if(year>=3) assert(state.stats[19].total>=100);
 }
-console.log("4 tracks / 187 recordings / 1920 additional cards OK");
+console.log("4 tracks / 207 recordings / 1920 additional cards OK");

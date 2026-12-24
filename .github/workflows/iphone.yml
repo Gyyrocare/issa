@@ -38,7 +38,7 @@ jobs:
           for file in Engine.js words.json sentences.json course.json Leerpret Info.plist Assets.car; do
             test -s "$app/$file"
           done
-          test "$(find "$app/Luisteren" -name '*.m4a' | wc -l | tr -d ' ')" = 187
+          test "$(find "$app/Luisteren" -name '*.m4a' | wc -l | tr -d ' ')" = 207
           plutil -lint "$app/Info.plist"
           lipo -verify_arch arm64 "$app/Leerpret"
           codesign --force --deep --sign - --timestamp=none "$app"
