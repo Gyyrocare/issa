@@ -55,3 +55,11 @@ Le lapin propose six questions par séance. Les 80 cartes portent sur 20 mots il
 Le sélecteur parental active le parcours et son historique. L’application garde localement les 3 000 dernières questions tentées par parcours, avec les réponses saisies. Le taux de réussite sans aide exclut les corrections et les indices. Les réécoutes sont comptées séparément. Le temps cumulé est mesuré au premier plan jusqu’au dernier essai de chaque question. Une séance débute à chaque lancement de série. Les erreurs anciennes ne sont pas reconstituées. Le retour en arrière-plan verrouille le bilan.
 
 Pour produire une démonstration autonome des activités audio, lancer `node Tests/demo.cjs Leerpret-Famille.html`. La démo utilise le même moteur et les mêmes enregistrements. Ses séries de six questions et ses résultats restent dans le navigateur, sans synchronisation avec l’iPhone.
+
+## Atelier pour iPad et iPhone
+
+Dans le profil lapin, les trois grandes touches ouvrent le coloriage, le dessin libre et les puzzles. Le pot de peinture remplit une zone. Le crayon, la gomme et les tampons agissent sur le dessin par-dessus les zones. La corbeille demande une deuxième touche et la flèche annule tant que la feuille reste ouverte. Les six coloriages et les trois feuilles libres sont enregistrés localement.
+
+Pour le puzzle, choisir 4, 6, 9, 12, 25, 49 ou 100 pièces puis une illustration. Toucher deux pièces pour les échanger ou faire glisser la première sur la seconde. Les pièces bien placées restent fixes. La loupe (+) permet de zoomer et de faire défiler le plateau. Dans ce mode, toucher les deux pièces séparément. L’œil affiche le modèle, l’ampoule suggère deux pièces à échanger et le bouton 123 affiche les numéros. Chaque couple illustration et taille a sa propre sauvegarde. Les progrès de l’atelier ne modifient pas les résultats scolaires.
+
+Le fichier App/Atelier/index.html et les 22 pistes Nathalie sont embarqués dans le dossier Atelier. Pas de service distant. Les données restent sur chaque appareil. Vérifier les gestes, l’audio et la rotation sur tablette. Pour reproduire les contrôles du navigateur avec Edge et Playwright Python, exécuter `python Tests/studio.py`. Pour contrôler le paquet compilé, lancer `python Tests/check_ipa.py chemin.ipa` depuis la révision utilisée pour la compilation.
