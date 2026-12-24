@@ -9,3 +9,4 @@ Tests locaux du moteur, du projet Xcode, de la syntaxe Swift et du décodage des
 ## Compilation iPhone 1.1
 
 Branche feature/parcours-famille publiée sur accord du parent, commit 4fdfa20. La branche main reste inchangée. Après trois fermetures de Brave avant le lancement Codemagic, deux demandes GitHub Actions sont parties sur Mac ARM et Intel (51555401636 et 51555510953). En attente de machine. Garder l’IPA 1.0 séparé de la version famille. Le paquet produit doit être signé pour l’iPhone avant installation.
+Les deux tâches ont expiré après 15 minutes sans attribution de Mac, selon les annotations GitHub. Xcode n’a pas démarré. Reprise via Codemagic dès que Brave pourra rester ouvert sur le projet issa.
