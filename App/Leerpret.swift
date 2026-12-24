@@ -43,7 +43,7 @@ struct LeerpretApp: App {
                         Button("🏠  Naar huis") { school.home() }.buttonStyle(Tile(bg: sun))
                     }.padding().onAppear { if school.little { school.cue("done") } }
                 } else if let card = school.card {
-                    Play(card: card).id(school.serial)
+                    Play(card: card).id(school.serial).frame(maxWidth: 760)
                 } else { Home() }
             }
             .environmentObject(school)
@@ -61,6 +61,7 @@ struct LeerpretApp: App {
 struct Home: View {
     @EnvironmentObject var school: School
     @State private var parents = false
+    @State private var studio: StudioMode?
     @State private var themes = false
     private var session: Int { min(199, school.progress.sessions) }
     var body: some View {
@@ -87,6 +88,19 @@ struct Home: View {
                     Button { school.start(-1) } label: {
                         Text("🐰   ▶").font(.system(size: 56))
                     }.buttonStyle(Tile(bg: sun)).accessibilityLabel("Start")
+                    HStack(spacing: 10) {
+                        ForEach(StudioMode.allCases) { mode in
+                            Button {
+                                school.stopAudio()
+                                studio = mode
+                            } label: {
+                                VStack(spacing: 6) {
+                                    Text(mode.icon).font(.system(size: 42))
+                                    Text(mode.title).lineLimit(1).minimumScaleFactor(0.6)
+                                }
+                            }.buttonStyle(Tile(bg: mode.background))
+                        }
+                    }
                 } else {
                 VStack(alignment: .leading, spacing: 15) {
                     HStack {
@@ -113,7 +127,7 @@ struct Home: View {
                     Button("🔁  Nog eens oefenen · \(school.due)") { school.start(-2) }.buttonStyle(Tile(bg: mint))
                 }
                 Text("Vrij spelen").font(.title2.bold())
-                LazyVGrid(columns: [GridItem(.flexible()),GridItem(.flexible())], spacing: 14) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 142, maximum: 260), spacing: 14)], spacing: 14) {
                     ForEach(school.games,id: \.self) { i in
                         let g = school.course.games[i]
                         Button {
@@ -127,7 +141,10 @@ struct Home: View {
                         }.buttonStyle(Tile())
                     }
                 }
-            }.padding(18)
+            }.padding(18).frame(maxWidth: 940).frame(maxWidth: .infinity)
+        }
+        .fullScreenCover(item: $studio) { mode in
+            Studio(mode: mode)
         }
         .onAppear { if school.little { school.cue("hello") } }
         .sheet(isPresented: $parents) { Parents().environment(\.locale,Locale(identifier:"fr_BE")) }
@@ -252,6 +269,7 @@ struct Report: View {
         NavigationStack {
             List {
                 overview
+                if school.little { StudioSummary() }
                 Section("Parcours complet") {
                     Text("\(school.progress.sessions) séances sur 200")
                     Text("\(school.due) révisions à faire aujourd’hui")

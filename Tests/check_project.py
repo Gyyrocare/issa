@@ -24,9 +24,9 @@ for phase in target["buildPhases"]:
     phase = objects[phase]
     paths = {objects[objects[ref]["fileRef"]]["path"] for ref in phase["files"]}
     if phase["isa"] == "PBXSourcesBuildPhase":
-        assert paths == {"Leerpret.swift", "Model.swift", "Play.swift"}
+        assert paths == {"Leerpret.swift", "Model.swift", "Play.swift", "Studio.swift"}
     if phase["isa"] == "PBXResourcesBuildPhase":
-        assert paths == {"course.json", "words.json", "sentences.json", "Assets.xcassets", "Engine.js", "Luisteren"}
+        assert paths == {"course.json", "words.json", "sentences.json", "Assets.xcassets", "Engine.js", "Luisteren", "Atelier"}
     for name in paths:
         path = Path("App") / name
         assert path.exists()
@@ -38,3 +38,12 @@ with Image.open(icons / icon["filename"]) as logo:
     assert logo.size == (1024, 1024) and logo.mode == "RGB"
     logo.verify()
 print("Xcode references, Swift syntax and icon OK (no compilation)")
+
+for ref in objects[target["buildConfigurationList"]]["buildConfigurations"]:
+    settings = objects[ref]["buildSettings"]
+    assert settings["TARGETED_DEVICE_FAMILY"] == "1,2"
+    assert len(settings["INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad"].split()) == 4
+    assert settings["MARKETING_VERSION"] == "1.2"
+assert len(list(Path("App/Atelier").glob("*.m4a"))) == 22
+assert Path("App/Atelier/index.html").exists()
+print("iPhone and iPad settings and studio resources OK")
