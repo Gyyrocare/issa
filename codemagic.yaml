@@ -1,0 +1,43 @@
+workflows:
+  mini-ios:
+    name: Mini Sculpteurs
+    instance_type: mac_mini_m2
+    max_build_duration: 18
+    environment:
+      xcode: latest
+      node: 24
+    scripts:
+      - name: Installer et vérifier
+        script: |
+          set -euo pipefail
+          npm install -g pnpm@11.25.0
+          cd MiniSculpteurs
+          pnpm install --frozen-lockfile
+          pnpm check
+      - name: Générer le projet iOS
+        script: |
+          set -euo pipefail
+          cd MiniSculpteurs
+          pnpm exec cap add ios --packagemanager SPM
+          pnpm exec cap sync ios
+          node native.mjs
+      - name: Compiler et vérifier le paquet universel
+        script: |
+          set -euo pipefail
+          cd MiniSculpteurs
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath DD ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build | tail -50
+          mkdir Payload
+          cp -R DD/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry MiniSculpteurs.ipa Payload
+          unzip -q MiniSculpteurs.ipa -d verify
+          app=verify/Payload/App.app
+          plutil -lint "$app/Info.plist"
+          exe=$(plutil -extract CFBundleExecutable raw "$app/Info.plist")
+          test -x "$app/$exe"
+          lipo "$app/$exe" -verify_arch arm64
+          test "$(plutil -extract UIDeviceFamily.1 raw "$app/Info.plist")" = 2
+          test -s "$app/public/index.html"
+          test -s "$app"/public/assets/worker-*.js
+          test -s "$app"/public/assets/*.wasm
+    artifacts:
+      - MiniSculpteurs/MiniSculpteurs.ipa
