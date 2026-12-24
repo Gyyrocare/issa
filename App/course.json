@@ -89,6 +89,36 @@
       "👂",
       "Compréhension orale",
       "extra"
+    ],
+    [
+      "Zoek het plaatje",
+      "🍎",
+      "Vocabulaire en images",
+      "extra"
+    ],
+    [
+      "Eerste letter",
+      "🔤",
+      "Première lettre",
+      "extra"
+    ],
+    [
+      "Wat rijmt?",
+      "🎵",
+      "Rimes",
+      "extra"
+    ],
+    [
+      "Mijn eerste woorden",
+      "📖",
+      "Premiers mots",
+      "extra"
+    ],
+    [
+      "Rekenstap",
+      "🧮",
+      "Calcul et problèmes",
+      "extra"
     ]
   ],
   "themes": [
@@ -684,6 +714,1983 @@
       ],
       "icon": "⚽",
       "source": "extra"
+    },
+    {
+      "id": "verhaal0_1",
+      "level": 1,
+      "year": 2,
+      "story": "Mila zet haar boekentas in de gang. Haar jas hangt al aan de kapstok.",
+      "question": "Waar staat de boekentas?",
+      "choices": [
+        "in de gang",
+        "in de klas",
+        "buiten"
+      ],
+      "icon": "🏫",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal0_2",
+      "level": 2,
+      "year": 2,
+      "story": "Mila zet haar boekentas in de gang. Haar jas hangt al aan de kapstok.",
+      "question": "Wat hangt er al?",
+      "choices": [
+        "haar jas",
+        "haar muts",
+        "haar tas"
+      ],
+      "icon": "🏫",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal0_3",
+      "level": 3,
+      "year": 2,
+      "story": "Mila zet haar boekentas in de gang. Haar jas hangt al aan de kapstok.",
+      "question": "Wat deed Mila het eerst?",
+      "choices": [
+        "haar jas ophangen",
+        "haar tas neerzetten",
+        "haar boek openen"
+      ],
+      "icon": "🏫",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal1_1",
+      "level": 1,
+      "year": 2,
+      "story": "Bij de bakker koopt Bram twee broodjes. Eentje is voor zijn zus. Het andere eet hij zelf op.",
+      "question": "Hoeveel broodjes koopt Bram?",
+      "choices": [
+        "twee",
+        "drie",
+        "vier"
+      ],
+      "icon": "🍞",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal1_2",
+      "level": 2,
+      "year": 2,
+      "story": "Bij de bakker koopt Bram twee broodjes. Eentje is voor zijn zus. Het andere eet hij zelf op.",
+      "question": "Voor wie koopt hij een broodje?",
+      "choices": [
+        "zijn zus",
+        "zijn papa",
+        "zijn juf"
+      ],
+      "icon": "🍞",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal1_3",
+      "level": 3,
+      "year": 2,
+      "story": "Bij de bakker koopt Bram twee broodjes. Eentje is voor zijn zus. Het andere eet hij zelf op.",
+      "question": "Hoeveel broodjes blijven er over na zijn hapjes als zijn zus ook haar broodje opeet?",
+      "choices": [
+        "nul",
+        "één",
+        "twee"
+      ],
+      "icon": "🍞",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal2_1",
+      "level": 1,
+      "year": 2,
+      "story": "Het regent. Noor trekt haar laarzen aan. Ze laat haar nieuwe schoenen binnen.",
+      "question": "Wat doet Noor aan?",
+      "choices": [
+        "laarzen",
+        "sandalen",
+        "schoenen"
+      ],
+      "icon": "🌧️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal2_2",
+      "level": 2,
+      "year": 2,
+      "story": "Het regent. Noor trekt haar laarzen aan. Ze laat haar nieuwe schoenen binnen.",
+      "question": "Waar zijn de nieuwe schoenen?",
+      "choices": [
+        "binnen",
+        "in de tuin",
+        "op straat"
+      ],
+      "icon": "🌧️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal2_3",
+      "level": 3,
+      "year": 2,
+      "story": "Het regent. Noor trekt haar laarzen aan. Ze laat haar nieuwe schoenen binnen.",
+      "question": "Waarom kiest Noor laarzen?",
+      "choices": [
+        "voor droge voeten",
+        "om te zwemmen",
+        "om te slapen"
+      ],
+      "icon": "🌧️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal3_1",
+      "level": 1,
+      "year": 2,
+      "story": "De hond blaft bij de deur. Sam pakt de riem en gaat met hem naar het park.",
+      "question": "Wie blaft er?",
+      "choices": [
+        "de hond",
+        "de kat",
+        "Sam"
+      ],
+      "icon": "🐕",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal3_2",
+      "level": 2,
+      "year": 2,
+      "story": "De hond blaft bij de deur. Sam pakt de riem en gaat met hem naar het park.",
+      "question": "Wat pakt Sam?",
+      "choices": [
+        "de riem",
+        "een stok",
+        "een bal"
+      ],
+      "icon": "🐕",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal3_3",
+      "level": 3,
+      "year": 2,
+      "story": "De hond blaft bij de deur. Sam pakt de riem en gaat met hem naar het park.",
+      "question": "Wat gaan ze doen?",
+      "choices": [
+        "wandelen",
+        "slapen",
+        "koken"
+      ],
+      "icon": "🐕",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal4_1",
+      "level": 1,
+      "year": 2,
+      "story": "Aya mengt geel en blauw. Met de groene verf schildert ze gras onder een boom.",
+      "question": "Wat schildert Aya onder de boom?",
+      "choices": [
+        "gras",
+        "bloemen",
+        "een fiets"
+      ],
+      "icon": "🎨",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal4_2",
+      "level": 2,
+      "year": 2,
+      "story": "Aya mengt geel en blauw. Met de groene verf schildert ze gras onder een boom.",
+      "question": "Welke kleuren mengt ze?",
+      "choices": [
+        "geel en blauw",
+        "rood en geel",
+        "blauw en wit"
+      ],
+      "icon": "🎨",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal4_3",
+      "level": 3,
+      "year": 2,
+      "story": "Aya mengt geel en blauw. Met de groene verf schildert ze gras onder een boom.",
+      "question": "Welke kleur krijgt het gras?",
+      "choices": [
+        "groen",
+        "blauw",
+        "geel"
+      ],
+      "icon": "🎨",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal5_1",
+      "level": 1,
+      "year": 2,
+      "story": "Voor hij naar school fietst, zoekt Tuur zijn helm. Papa vindt hem onder de bank.",
+      "question": "Wat zoekt Tuur?",
+      "choices": [
+        "zijn helm",
+        "zijn jas",
+        "zijn bel"
+      ],
+      "icon": "🚲",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal5_2",
+      "level": 2,
+      "year": 2,
+      "story": "Voor hij naar school fietst, zoekt Tuur zijn helm. Papa vindt hem onder de bank.",
+      "question": "Wie vindt de helm?",
+      "choices": [
+        "papa",
+        "Tuur",
+        "mama"
+      ],
+      "icon": "🚲",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal5_3",
+      "level": 3,
+      "year": 2,
+      "story": "Voor hij naar school fietst, zoekt Tuur zijn helm. Papa vindt hem onder de bank.",
+      "question": "Waar moet Tuur eerst kijken als de helm weer op dezelfde plek ligt?",
+      "choices": [
+        "onder de bank",
+        "op de stoel",
+        "naast de deur"
+      ],
+      "icon": "🚲",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal6_1",
+      "level": 1,
+      "year": 2,
+      "story": "Lina wast de aardbeien. Daarna snijdt ze die in stukjes. Pas dan gaan ze in de yoghurt.",
+      "question": "Wat wast Lina?",
+      "choices": [
+        "aardbeien",
+        "appels",
+        "peren"
+      ],
+      "icon": "🍓",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal6_2",
+      "level": 2,
+      "year": 2,
+      "story": "Lina wast de aardbeien. Daarna snijdt ze die in stukjes. Pas dan gaan ze in de yoghurt.",
+      "question": "Wat doet ze vlak voor ze het fruit in de yoghurt doet?",
+      "choices": [
+        "snijden",
+        "wassen",
+        "kopen"
+      ],
+      "icon": "🍓",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal6_3",
+      "level": 3,
+      "year": 2,
+      "story": "Lina wast de aardbeien. Daarna snijdt ze die in stukjes. Pas dan gaan ze in de yoghurt.",
+      "question": "Wat doet Lina als eerste?",
+      "choices": [
+        "wassen",
+        "snijden",
+        "mengen"
+      ],
+      "icon": "🍓",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal7_1",
+      "level": 1,
+      "year": 2,
+      "story": "Op woensdag is de bib dicht. Finn brengt zijn boek een dag later terug.",
+      "question": "Wat brengt Finn terug?",
+      "choices": [
+        "een boek",
+        "een pen",
+        "een spel"
+      ],
+      "icon": "📚",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal7_2",
+      "level": 2,
+      "year": 2,
+      "story": "Op woensdag is de bib dicht. Finn brengt zijn boek een dag later terug.",
+      "question": "Wanneer is de bib dicht?",
+      "choices": [
+        "woensdag",
+        "dinsdag",
+        "vrijdag"
+      ],
+      "icon": "📚",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal7_3",
+      "level": 3,
+      "year": 2,
+      "story": "Op woensdag is de bib dicht. Finn brengt zijn boek een dag later terug.",
+      "question": "Op welke dag gaat Finn naar de bib?",
+      "choices": [
+        "donderdag",
+        "dinsdag",
+        "vrijdag"
+      ],
+      "icon": "📚",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal8_1",
+      "level": 1,
+      "year": 3,
+      "story": "De bus vertrekt om negen uur. Lou komt tien minuten vroeger aan de halte. Hij blijft daar tot de bus vertrekt.",
+      "question": "Hoe laat vertrekt de bus?",
+      "choices": [
+        "negen uur",
+        "tien uur",
+        "acht uur"
+      ],
+      "icon": "🚌",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal8_2",
+      "level": 2,
+      "year": 3,
+      "story": "De bus vertrekt om negen uur. Lou komt tien minuten vroeger aan de halte. Hij blijft daar tot de bus vertrekt.",
+      "question": "Waar wacht Lou?",
+      "choices": [
+        "aan de halte",
+        "in de klas",
+        "thuis"
+      ],
+      "icon": "🚌",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal8_3",
+      "level": 3,
+      "year": 3,
+      "story": "De bus vertrekt om negen uur. Lou komt tien minuten vroeger aan de halte. Hij blijft daar tot de bus vertrekt.",
+      "question": "Hoe laat komt Lou aan de halte?",
+      "choices": [
+        "tien voor negen",
+        "tien over negen",
+        "half negen"
+      ],
+      "icon": "🚌",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal9_1",
+      "level": 1,
+      "year": 3,
+      "story": "De klas zet twee plantjes bij het raam. Alleen het plantje in de rode pot krijgt water. Na een week hangen de blaadjes van het andere plantje slap.",
+      "question": "Waar staan de plantjes?",
+      "choices": [
+        "bij het raam",
+        "bij de deur",
+        "buiten"
+      ],
+      "icon": "🌱",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal9_2",
+      "level": 2,
+      "year": 3,
+      "story": "De klas zet twee plantjes bij het raam. Alleen het plantje in de rode pot krijgt water. Na een week hangen de blaadjes van het andere plantje slap.",
+      "question": "Welke pot krijgt water?",
+      "choices": [
+        "de rode",
+        "de andere",
+        "allebei"
+      ],
+      "icon": "🌱",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal9_3",
+      "level": 3,
+      "year": 3,
+      "story": "De klas zet twee plantjes bij het raam. Alleen het plantje in de rode pot krijgt water. Na een week hangen de blaadjes van het andere plantje slap.",
+      "question": "Wat heeft het slappe plantje waarschijnlijk nodig?",
+      "choices": [
+        "water",
+        "een donker hoekje",
+        "een kleiner raam"
+      ],
+      "icon": "🌱",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal10_1",
+      "level": 1,
+      "year": 3,
+      "story": "Het zwembad is vandaag gesloten voor onderhoud. De klas gaat daarom naar de sporthal. De zwemzakken blijven op school.",
+      "question": "Waar gaat de klas heen?",
+      "choices": [
+        "de sporthal",
+        "het zwembad",
+        "de bib"
+      ],
+      "icon": "🏊",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal10_2",
+      "level": 2,
+      "year": 3,
+      "story": "Het zwembad is vandaag gesloten voor onderhoud. De klas gaat daarom naar de sporthal. De zwemzakken blijven op school.",
+      "question": "Waarom is het zwembad dicht?",
+      "choices": [
+        "voor onderhoud",
+        "door sneeuw",
+        "voor een feest"
+      ],
+      "icon": "🏊",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal10_3",
+      "level": 3,
+      "year": 3,
+      "story": "Het zwembad is vandaag gesloten voor onderhoud. De klas gaat daarom naar de sporthal. De zwemzakken blijven op school.",
+      "question": "Wat hebben de kinderen vandaag niet nodig in de sporthal?",
+      "choices": [
+        "hun zwemzak",
+        "hun sportschoenen",
+        "hun benen"
+      ],
+      "icon": "🏊",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal11_1",
+      "level": 1,
+      "year": 3,
+      "story": "Oma bakt een taart en snijdt ze in acht gelijke stukken. De vier kleinkinderen nemen elk een stuk. Oma bewaart de rest voor morgen.",
+      "question": "Wie bakt de taart?",
+      "choices": [
+        "oma",
+        "opa",
+        "de kinderen"
+      ],
+      "icon": "🍰",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal11_2",
+      "level": 2,
+      "year": 3,
+      "story": "Oma bakt een taart en snijdt ze in acht gelijke stukken. De vier kleinkinderen nemen elk een stuk. Oma bewaart de rest voor morgen.",
+      "question": "Hoeveel kinderen eten taart?",
+      "choices": [
+        "vier",
+        "acht",
+        "twee"
+      ],
+      "icon": "🍰",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal11_3",
+      "level": 3,
+      "year": 3,
+      "story": "Oma bakt een taart en snijdt ze in acht gelijke stukken. De vier kleinkinderen nemen elk een stuk. Oma bewaart de rest voor morgen.",
+      "question": "Welk deel van de taart blijft over?",
+      "choices": [
+        "de helft",
+        "een kwart",
+        "alles"
+      ],
+      "icon": "🍰",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal12_1",
+      "level": 1,
+      "year": 3,
+      "story": "Een jonge merel zit onder de haag. Lotte houdt de kat binnen zodat de ouders van de merel veilig eten kunnen brengen.",
+      "question": "Waar zit de merel?",
+      "choices": [
+        "onder de haag",
+        "in de keuken",
+        "op het dak"
+      ],
+      "icon": "🐦",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal12_2",
+      "level": 2,
+      "year": 3,
+      "story": "Een jonge merel zit onder de haag. Lotte houdt de kat binnen zodat de ouders van de merel veilig eten kunnen brengen.",
+      "question": "Wie blijft binnen?",
+      "choices": [
+        "de kat",
+        "de merel",
+        "de ouders"
+      ],
+      "icon": "🐦",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal12_3",
+      "level": 3,
+      "year": 3,
+      "story": "Een jonge merel zit onder de haag. Lotte houdt de kat binnen zodat de ouders van de merel veilig eten kunnen brengen.",
+      "question": "Waarom houdt Lotte de kat binnen?",
+      "choices": [
+        "om de vogels te beschermen",
+        "om eten te zoeken",
+        "om de kat te wassen"
+      ],
+      "icon": "🐦",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal13_1",
+      "level": 1,
+      "year": 3,
+      "story": "Amir heeft vijf euro. Hij koopt een schrift van twee euro en een potlood van één euro. De rest stopt hij in zijn spaarpot.",
+      "question": "Wat kost het schrift?",
+      "choices": [
+        "twee euro",
+        "vijf euro",
+        "drie euro"
+      ],
+      "icon": "🛒",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal13_2",
+      "level": 2,
+      "year": 3,
+      "story": "Amir heeft vijf euro. Hij koopt een schrift van twee euro en een potlood van één euro. De rest stopt hij in zijn spaarpot.",
+      "question": "Waar gaat het wisselgeld heen?",
+      "choices": [
+        "in de spaarpot",
+        "naar zijn zus",
+        "in zijn boekentas"
+      ],
+      "icon": "🛒",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal13_3",
+      "level": 3,
+      "year": 3,
+      "story": "Amir heeft vijf euro. Hij koopt een schrift van twee euro en een potlood van één euro. De rest stopt hij in zijn spaarpot.",
+      "question": "Hoeveel euro spaart Amir?",
+      "choices": [
+        "twee",
+        "drie",
+        "vier"
+      ],
+      "icon": "🛒",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal14_1",
+      "level": 1,
+      "year": 3,
+      "story": "Na de pauze begint het toneel. Noor zet eerst haar kroon op en trekt daarna haar mantel aan. Net voor het doek opengaat, buigt ze even voor de spiegel.",
+      "question": "Wat zet Noor op?",
+      "choices": [
+        "een kroon",
+        "een hoed",
+        "een bril"
+      ],
+      "icon": "🎭",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal14_2",
+      "level": 2,
+      "year": 3,
+      "story": "Na de pauze begint het toneel. Noor zet eerst haar kroon op en trekt daarna haar mantel aan. Net voor het doek opengaat, buigt ze even voor de spiegel.",
+      "question": "Wat doet ze na het opzetten van de kroon?",
+      "choices": [
+        "haar mantel aantrekken",
+        "pauze nemen",
+        "het doek sluiten"
+      ],
+      "icon": "🎭",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal14_3",
+      "level": 3,
+      "year": 3,
+      "story": "Na de pauze begint het toneel. Noor zet eerst haar kroon op en trekt daarna haar mantel aan. Net voor het doek opengaat, buigt ze even voor de spiegel.",
+      "question": "Wat doet ze als laatste voor het doek opengaat?",
+      "choices": [
+        "buigen",
+        "zich aankleden",
+        "eten"
+      ],
+      "icon": "🎭",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal15_1",
+      "level": 1,
+      "year": 3,
+      "story": "Op maandag schrijft Jules een kaart. Hij post ze op dinsdag. De kaart komt twee dagen later aan bij zijn neef.",
+      "question": "Aan wie schrijft Jules?",
+      "choices": [
+        "zijn neef",
+        "zijn tante",
+        "zijn buur"
+      ],
+      "icon": "✉️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal15_2",
+      "level": 2,
+      "year": 3,
+      "story": "Op maandag schrijft Jules een kaart. Hij post ze op dinsdag. De kaart komt twee dagen later aan bij zijn neef.",
+      "question": "Wanneer post hij de kaart?",
+      "choices": [
+        "dinsdag",
+        "maandag",
+        "woensdag"
+      ],
+      "icon": "✉️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal15_3",
+      "level": 3,
+      "year": 3,
+      "story": "Op maandag schrijft Jules een kaart. Hij post ze op dinsdag. De kaart komt twee dagen later aan bij zijn neef.",
+      "question": "Wanneer krijgt zijn neef de kaart?",
+      "choices": [
+        "donderdag",
+        "woensdag",
+        "vrijdag"
+      ],
+      "icon": "✉️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal16_1",
+      "level": 1,
+      "year": 4,
+      "story": "De trein naar Gent zou om kwart over twee vertrekken. Door een storing vertrekt hij twintig minuten later. Het perron blijft hetzelfde.",
+      "question": "Waar gaat de trein heen?",
+      "choices": [
+        "Gent",
+        "Brugge",
+        "Leuven"
+      ],
+      "icon": "🚆",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal16_2",
+      "level": 2,
+      "year": 4,
+      "story": "De trein naar Gent zou om kwart over twee vertrekken. Door een storing vertrekt hij twintig minuten later. Het perron blijft hetzelfde.",
+      "question": "Wat verandert er door de storing?",
+      "choices": [
+        "de vertrektijd",
+        "het perron",
+        "de bestemming"
+      ],
+      "icon": "🚆",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal16_3",
+      "level": 3,
+      "year": 4,
+      "story": "De trein naar Gent zou om kwart over twee vertrekken. Door een storing vertrekt hij twintig minuten later. Het perron blijft hetzelfde.",
+      "question": "Hoe laat vertrekt de trein echt?",
+      "choices": [
+        "vijf over half drie",
+        "vijf voor half drie",
+        "kwart voor drie"
+      ],
+      "icon": "🚆",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal17_1",
+      "level": 1,
+      "year": 4,
+      "story": "Bij de opruimactie verzamelt de klas twaalf zakken afval. Een kwart daarvan is plastic. De rest bestaat uit papier en glas, die apart worden opgehaald.",
+      "question": "Hoeveel zakken zijn er in totaal?",
+      "choices": [
+        "twaalf",
+        "drie",
+        "negen"
+      ],
+      "icon": "♻️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal17_2",
+      "level": 2,
+      "year": 4,
+      "story": "Bij de opruimactie verzamelt de klas twaalf zakken afval. Een kwart daarvan is plastic. De rest bestaat uit papier en glas, die apart worden opgehaald.",
+      "question": "Welk deel is plastic?",
+      "choices": [
+        "een kwart",
+        "de helft",
+        "een derde"
+      ],
+      "icon": "♻️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal17_3",
+      "level": 3,
+      "year": 4,
+      "story": "Bij de opruimactie verzamelt de klas twaalf zakken afval. Een kwart daarvan is plastic. De rest bestaat uit papier en glas, die apart worden opgehaald.",
+      "question": "Hoeveel zakken bevatten geen plastic?",
+      "choices": [
+        "negen",
+        "drie",
+        "zes"
+      ],
+      "icon": "♻️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal18_1",
+      "level": 1,
+      "year": 4,
+      "story": "De scouts willen hun tenten bij de beek zetten. Omdat het vannacht hard zal regenen, kiezen ze toch voor de heuvel. Daar is de grond nu al droog.",
+      "question": "Waar komen de tenten uiteindelijk?",
+      "choices": [
+        "op de heuvel",
+        "bij de beek",
+        "in het bos"
+      ],
+      "icon": "🏕️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal18_2",
+      "level": 2,
+      "year": 4,
+      "story": "De scouts willen hun tenten bij de beek zetten. Omdat het vannacht hard zal regenen, kiezen ze toch voor de heuvel. Daar is de grond nu al droog.",
+      "question": "Wat verwachten ze vannacht?",
+      "choices": [
+        "veel regen",
+        "sneeuw",
+        "zon"
+      ],
+      "icon": "🏕️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal18_3",
+      "level": 3,
+      "year": 4,
+      "story": "De scouts willen hun tenten bij de beek zetten. Omdat het vannacht hard zal regenen, kiezen ze toch voor de heuvel. Daar is de grond nu al droog.",
+      "question": "Welk risico vermijden ze zo?",
+      "choices": [
+        "water in de tent",
+        "te veel zon",
+        "een lege drinkbus"
+      ],
+      "icon": "🏕️",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal19_1",
+      "level": 1,
+      "year": 4,
+      "story": "Een ticket voor de voorstelling kost zes euro. Groepen vanaf tien personen betalen vijf euro per persoon. De juf reserveert voor twaalf leerlingen en gaat zelf niet mee.",
+      "question": "Hoeveel leerlingen gaan mee?",
+      "choices": [
+        "twaalf",
+        "tien",
+        "zes"
+      ],
+      "icon": "🎫",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal19_2",
+      "level": 2,
+      "year": 4,
+      "story": "Een ticket voor de voorstelling kost zes euro. Groepen vanaf tien personen betalen vijf euro per persoon. De juf reserveert voor twaalf leerlingen en gaat zelf niet mee.",
+      "question": "Vanaf hoeveel personen geldt de korting?",
+      "choices": [
+        "tien",
+        "twaalf",
+        "vijf"
+      ],
+      "icon": "🎫",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal19_3",
+      "level": 3,
+      "year": 4,
+      "story": "Een ticket voor de voorstelling kost zes euro. Groepen vanaf tien personen betalen vijf euro per persoon. De juf reserveert voor twaalf leerlingen en gaat zelf niet mee.",
+      "question": "Hoeveel euro bespaart de groep in totaal?",
+      "choices": [
+        "twaalf",
+        "zes",
+        "zestig"
+      ],
+      "icon": "🎫",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal20_1",
+      "level": 1,
+      "year": 4,
+      "story": "Nina legt een ijsblokje in de zon en een even groot blokje in de schaduw. Na vijf minuten ligt er in de zon alleen nog een plasje water.",
+      "question": "Waar ligt het plasje?",
+      "choices": [
+        "in de zon",
+        "in de schaduw",
+        "in de koelkast"
+      ],
+      "icon": "🧊",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal20_2",
+      "level": 2,
+      "year": 4,
+      "story": "Nina legt een ijsblokje in de zon en een even groot blokje in de schaduw. Na vijf minuten ligt er in de zon alleen nog een plasje water.",
+      "question": "Wat is bij de start gelijk?",
+      "choices": [
+        "de grootte",
+        "de plek",
+        "de hoeveelheid zon"
+      ],
+      "icon": "🧊",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal20_3",
+      "level": 3,
+      "year": 4,
+      "story": "Nina legt een ijsblokje in de zon en een even groot blokje in de schaduw. Na vijf minuten ligt er in de zon alleen nog een plasje water.",
+      "question": "Wat wil Nina waarschijnlijk onderzoeken?",
+      "choices": [
+        "het effect van zon op smelten",
+        "het gewicht van glas",
+        "de kleur van water"
+      ],
+      "icon": "🧊",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal21_1",
+      "level": 1,
+      "year": 4,
+      "story": "Een fietstocht is vierentwintig kilometer lang. Na de helft stoppen we voor een picknick. Zes kilometer verder krijgen we een lekke band.",
+      "question": "Hoe lang is de hele tocht?",
+      "choices": [
+        "vierentwintig kilometer",
+        "twaalf kilometer",
+        "zes kilometer"
+      ],
+      "icon": "🚴",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal21_2",
+      "level": 2,
+      "year": 4,
+      "story": "Een fietstocht is vierentwintig kilometer lang. Na de helft stoppen we voor een picknick. Zes kilometer verder krijgen we een lekke band.",
+      "question": "Wanneer stoppen we om te eten?",
+      "choices": [
+        "halverwege",
+        "bij de start",
+        "na de aankomst"
+      ],
+      "icon": "🚴",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal21_3",
+      "level": 3,
+      "year": 4,
+      "story": "Een fietstocht is vierentwintig kilometer lang. Na de helft stoppen we voor een picknick. Zes kilometer verder krijgen we een lekke band.",
+      "question": "Hoeveel kilometer moeten we nog bij de lekke band?",
+      "choices": [
+        "zes",
+        "twaalf",
+        "achttien"
+      ],
+      "icon": "🚴",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal22_1",
+      "level": 1,
+      "year": 4,
+      "story": "Een pakket kan pas worden afgehaald vanaf de dag na de levering. Het komt op vrijdag aan. Op zondag is het afhaalpunt gesloten, maar op zaterdag is het open tot twaalf uur.",
+      "question": "Wanneer komt het pakket aan?",
+      "choices": [
+        "vrijdag",
+        "zaterdag",
+        "zondag"
+      ],
+      "icon": "📦",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal22_2",
+      "level": 2,
+      "year": 4,
+      "story": "Een pakket kan pas worden afgehaald vanaf de dag na de levering. Het komt op vrijdag aan. Op zondag is het afhaalpunt gesloten, maar op zaterdag is het open tot twaalf uur.",
+      "question": "Welke dag is het afhaalpunt gesloten?",
+      "choices": [
+        "zondag",
+        "zaterdag",
+        "vrijdag"
+      ],
+      "icon": "📦",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal22_3",
+      "level": 3,
+      "year": 4,
+      "story": "Een pakket kan pas worden afgehaald vanaf de dag na de levering. Het komt op vrijdag aan. Op zondag is het afhaalpunt gesloten, maar op zaterdag is het open tot twaalf uur.",
+      "question": "Wanneer kan je het pakket het vroegst ophalen?",
+      "choices": [
+        "zaterdagochtend",
+        "vrijdagavond",
+        "zaterdagnamiddag"
+      ],
+      "icon": "📦",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal23_1",
+      "level": 1,
+      "year": 4,
+      "story": "De gemeente wil een parking aanleggen op een leeg plein. De buurt vraagt om bomen en banken, want in de zomer is er nergens schaduw. Uiteindelijk komt er een klein park.",
+      "question": "Wat komt er uiteindelijk?",
+      "choices": [
+        "een park",
+        "een parking",
+        "een winkel"
+      ],
+      "icon": "🌳",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal23_2",
+      "level": 2,
+      "year": 4,
+      "story": "De gemeente wil een parking aanleggen op een leeg plein. De buurt vraagt om bomen en banken, want in de zomer is er nergens schaduw. Uiteindelijk komt er een klein park.",
+      "question": "Wie vroeg om bomen?",
+      "choices": [
+        "de buurt",
+        "de school",
+        "de winkelier"
+      ],
+      "icon": "🌳",
+      "source": "extra"
+    },
+    {
+      "id": "verhaal23_3",
+      "level": 3,
+      "year": 4,
+      "story": "De gemeente wil een parking aanleggen op een leeg plein. De buurt vraagt om bomen en banken, want in de zomer is er nergens schaduw. Uiteindelijk komt er een klein park.",
+      "question": "Waarom wilden de mensen bomen?",
+      "choices": [
+        "voor schaduw",
+        "voor meer auto's",
+        "voor meer lawaai"
+      ],
+      "icon": "🌳",
+      "source": "extra"
     }
-  ]
+  ],
+  "little": [
+    {
+      "game": 15,
+      "id": "klein15_maan",
+      "face": "",
+      "audio": "Luister goed. maan. Tik op het juiste plaatje.",
+      "choices": [
+        "🌙",
+        "🐄",
+        "👜"
+      ],
+      "word": "maan"
+    },
+    {
+      "game": 16,
+      "id": "klein16_maan",
+      "face": "🌙",
+      "audio": "maan. muis. Hoor je dezelfde klank vooraan? Tik op de eerste letter van maan.",
+      "choices": [
+        "m",
+        "k",
+        "t"
+      ],
+      "word": "maan"
+    },
+    {
+      "game": 17,
+      "id": "klein17_maan",
+      "face": "",
+      "audio": "Wat rijmt op baan? Luister. baan. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🌙",
+        "🐄",
+        "👜"
+      ],
+      "word": "maan"
+    },
+    {
+      "game": 18,
+      "id": "klein18_maan",
+      "face": "🌙",
+      "audio": "Kijk naar de letters. Luister. maan. Tik op het woord maan.",
+      "choices": [
+        "maan",
+        "koe",
+        "tas"
+      ],
+      "word": "maan"
+    },
+    {
+      "game": 15,
+      "id": "klein15_kat",
+      "face": "",
+      "audio": "Luister goed. kat. Tik op het juiste plaatje.",
+      "choices": [
+        "🐱",
+        "🚌",
+        "🌳"
+      ],
+      "word": "kat"
+    },
+    {
+      "game": 16,
+      "id": "klein16_kat",
+      "face": "🐱",
+      "audio": "kat. kip. Hoor je dezelfde klank vooraan? Tik op de eerste letter van kat.",
+      "choices": [
+        "k",
+        "b",
+        "z"
+      ],
+      "word": "kat"
+    },
+    {
+      "game": 17,
+      "id": "klein17_kat",
+      "face": "",
+      "audio": "Wat rijmt op mat? Luister. mat. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🐱",
+        "🚌",
+        "🌳"
+      ],
+      "word": "kat"
+    },
+    {
+      "game": 18,
+      "id": "klein18_kat",
+      "face": "🐱",
+      "audio": "Kijk naar de letters. Luister. kat. Tik op het woord kat.",
+      "choices": [
+        "kat",
+        "bus",
+        "boom"
+      ],
+      "word": "kat"
+    },
+    {
+      "game": 15,
+      "id": "klein15_zon",
+      "face": "",
+      "audio": "Luister goed. zon. Tik op het juiste plaatje.",
+      "choices": [
+        "☀️",
+        "🧦",
+        "🐭"
+      ],
+      "word": "zon"
+    },
+    {
+      "game": 16,
+      "id": "klein16_zon",
+      "face": "☀️",
+      "audio": "zon. zak. Hoor je dezelfde klank vooraan? Tik op de eerste letter van zon.",
+      "choices": [
+        "z",
+        "s",
+        "m"
+      ],
+      "word": "zon"
+    },
+    {
+      "game": 17,
+      "id": "klein17_zon",
+      "face": "",
+      "audio": "Wat rijmt op ton? Luister. ton. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "☀️",
+        "🧦",
+        "🐭"
+      ],
+      "word": "zon"
+    },
+    {
+      "game": 18,
+      "id": "klein18_zon",
+      "face": "☀️",
+      "audio": "Kijk naar de letters. Luister. zon. Tik op het woord zon.",
+      "choices": [
+        "zon",
+        "sok",
+        "muis"
+      ],
+      "word": "zon"
+    },
+    {
+      "game": 15,
+      "id": "klein15_vis",
+      "face": "",
+      "audio": "Luister goed. vis. Tik op het juiste plaatje.",
+      "choices": [
+        "🐟",
+        "🏠",
+        "👁️"
+      ],
+      "word": "vis"
+    },
+    {
+      "game": 16,
+      "id": "klein16_vis",
+      "face": "🐟",
+      "audio": "vis. vos. Hoor je dezelfde klank vooraan? Tik op de eerste letter van vis.",
+      "choices": [
+        "v",
+        "h",
+        "o"
+      ],
+      "word": "vis"
+    },
+    {
+      "game": 17,
+      "id": "klein17_vis",
+      "face": "",
+      "audio": "Wat rijmt op mis? Luister. mis. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🐟",
+        "🏠",
+        "👁️"
+      ],
+      "word": "vis"
+    },
+    {
+      "game": 18,
+      "id": "klein18_vis",
+      "face": "🐟",
+      "audio": "Kijk naar de letters. Luister. vis. Tik op het woord vis.",
+      "choices": [
+        "vis",
+        "huis",
+        "oog"
+      ],
+      "word": "vis"
+    },
+    {
+      "game": 15,
+      "id": "klein15_bal",
+      "face": "",
+      "audio": "Luister goed. bal. Tik op het juiste plaatje.",
+      "choices": [
+        "⚽",
+        "👃",
+        "🌹"
+      ],
+      "word": "bal"
+    },
+    {
+      "game": 16,
+      "id": "klein16_bal",
+      "face": "⚽",
+      "audio": "bal. beer. Hoor je dezelfde klank vooraan? Tik op de eerste letter van bal.",
+      "choices": [
+        "b",
+        "n",
+        "r"
+      ],
+      "word": "bal"
+    },
+    {
+      "game": 17,
+      "id": "klein17_bal",
+      "face": "",
+      "audio": "Wat rijmt op hal? Luister. hal. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "⚽",
+        "👃",
+        "🌹"
+      ],
+      "word": "bal"
+    },
+    {
+      "game": 18,
+      "id": "klein18_bal",
+      "face": "⚽",
+      "audio": "Kijk naar de letters. Luister. bal. Tik op het woord bal.",
+      "choices": [
+        "bal",
+        "neus",
+        "roos"
+      ],
+      "word": "bal"
+    },
+    {
+      "game": 15,
+      "id": "klein15_roos",
+      "face": "",
+      "audio": "Luister goed. roos. Tik op het juiste plaatje.",
+      "choices": [
+        "🌹",
+        "🐔",
+        "🐻"
+      ],
+      "word": "roos"
+    },
+    {
+      "game": 16,
+      "id": "klein16_roos",
+      "face": "🌹",
+      "audio": "roos. raam. Hoor je dezelfde klank vooraan? Tik op de eerste letter van roos.",
+      "choices": [
+        "r",
+        "k",
+        "b"
+      ],
+      "word": "roos"
+    },
+    {
+      "game": 17,
+      "id": "klein17_roos",
+      "face": "",
+      "audio": "Wat rijmt op doos? Luister. doos. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🌹",
+        "🐔",
+        "🐻"
+      ],
+      "word": "roos"
+    },
+    {
+      "game": 18,
+      "id": "klein18_roos",
+      "face": "🌹",
+      "audio": "Kijk naar de letters. Luister. roos. Tik op het woord roos.",
+      "choices": [
+        "roos",
+        "kip",
+        "beer"
+      ],
+      "word": "roos"
+    },
+    {
+      "game": 15,
+      "id": "klein15_pen",
+      "face": "",
+      "audio": "Luister goed. pen. Tik op het juiste plaatje.",
+      "choices": [
+        "🖊️",
+        "🌙",
+        "🐄"
+      ],
+      "word": "pen"
+    },
+    {
+      "game": 16,
+      "id": "klein16_pen",
+      "face": "🖊️",
+      "audio": "pen. pop. Hoor je dezelfde klank vooraan? Tik op de eerste letter van pen.",
+      "choices": [
+        "p",
+        "m",
+        "k"
+      ],
+      "word": "pen"
+    },
+    {
+      "game": 17,
+      "id": "klein17_pen",
+      "face": "",
+      "audio": "Wat rijmt op hen? Luister. hen. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🖊️",
+        "🌙",
+        "🐄"
+      ],
+      "word": "pen"
+    },
+    {
+      "game": 18,
+      "id": "klein18_pen",
+      "face": "🖊️",
+      "audio": "Kijk naar de letters. Luister. pen. Tik op het woord pen.",
+      "choices": [
+        "pen",
+        "maan",
+        "koe"
+      ],
+      "word": "pen"
+    },
+    {
+      "game": 15,
+      "id": "klein15_koe",
+      "face": "",
+      "audio": "Luister goed. koe. Tik op het juiste plaatje.",
+      "choices": [
+        "🐄",
+        "👜",
+        "🚌"
+      ],
+      "word": "koe"
+    },
+    {
+      "game": 16,
+      "id": "klein16_koe",
+      "face": "🐄",
+      "audio": "koe. kam. Hoor je dezelfde klank vooraan? Tik op de eerste letter van koe.",
+      "choices": [
+        "k",
+        "t",
+        "b"
+      ],
+      "word": "koe"
+    },
+    {
+      "game": 17,
+      "id": "klein17_koe",
+      "face": "",
+      "audio": "Wat rijmt op moe? Luister. moe. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🐄",
+        "👜",
+        "🚌"
+      ],
+      "word": "koe"
+    },
+    {
+      "game": 18,
+      "id": "klein18_koe",
+      "face": "🐄",
+      "audio": "Kijk naar de letters. Luister. koe. Tik op het woord koe.",
+      "choices": [
+        "koe",
+        "tas",
+        "bus"
+      ],
+      "word": "koe"
+    },
+    {
+      "game": 15,
+      "id": "klein15_bus",
+      "face": "",
+      "audio": "Luister goed. bus. Tik op het juiste plaatje.",
+      "choices": [
+        "🚌",
+        "☀️",
+        "🧦"
+      ],
+      "word": "bus"
+    },
+    {
+      "game": 16,
+      "id": "klein16_bus",
+      "face": "🚌",
+      "audio": "bus. boom. Hoor je dezelfde klank vooraan? Tik op de eerste letter van bus.",
+      "choices": [
+        "b",
+        "z",
+        "s"
+      ],
+      "word": "bus"
+    },
+    {
+      "game": 17,
+      "id": "klein17_bus",
+      "face": "",
+      "audio": "Wat rijmt op kus? Luister. kus. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🚌",
+        "☀️",
+        "🧦"
+      ],
+      "word": "bus"
+    },
+    {
+      "game": 18,
+      "id": "klein18_bus",
+      "face": "🚌",
+      "audio": "Kijk naar de letters. Luister. bus. Tik op het woord bus.",
+      "choices": [
+        "bus",
+        "zon",
+        "sok"
+      ],
+      "word": "bus"
+    },
+    {
+      "game": 15,
+      "id": "klein15_sok",
+      "face": "",
+      "audio": "Luister goed. sok. Tik op het juiste plaatje.",
+      "choices": [
+        "🧦",
+        "🐭",
+        "🐟"
+      ],
+      "word": "sok"
+    },
+    {
+      "game": 16,
+      "id": "klein16_sok",
+      "face": "🧦",
+      "audio": "sok. sap. Hoor je dezelfde klank vooraan? Tik op de eerste letter van sok.",
+      "choices": [
+        "s",
+        "m",
+        "v"
+      ],
+      "word": "sok"
+    },
+    {
+      "game": 17,
+      "id": "klein17_sok",
+      "face": "",
+      "audio": "Wat rijmt op rok? Luister. rok. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🧦",
+        "🐭",
+        "🐟"
+      ],
+      "word": "sok"
+    },
+    {
+      "game": 18,
+      "id": "klein18_sok",
+      "face": "🧦",
+      "audio": "Kijk naar de letters. Luister. sok. Tik op het woord sok.",
+      "choices": [
+        "sok",
+        "muis",
+        "vis"
+      ],
+      "word": "sok"
+    },
+    {
+      "game": 15,
+      "id": "klein15_huis",
+      "face": "",
+      "audio": "Luister goed. huis. Tik op het juiste plaatje.",
+      "choices": [
+        "🏠",
+        "👁️",
+        "⚽"
+      ],
+      "word": "huis"
+    },
+    {
+      "game": 16,
+      "id": "klein16_huis",
+      "face": "🏠",
+      "audio": "huis. hand. Hoor je dezelfde klank vooraan? Tik op de eerste letter van huis.",
+      "choices": [
+        "h",
+        "o",
+        "b"
+      ],
+      "word": "huis"
+    },
+    {
+      "game": 17,
+      "id": "klein17_huis",
+      "face": "",
+      "audio": "Wat rijmt op muis? Luister. muis. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🏠",
+        "👁️",
+        "⚽"
+      ],
+      "word": "huis"
+    },
+    {
+      "game": 18,
+      "id": "klein18_huis",
+      "face": "🏠",
+      "audio": "Kijk naar de letters. Luister. huis. Tik op het woord huis.",
+      "choices": [
+        "huis",
+        "oog",
+        "bal"
+      ],
+      "word": "huis"
+    },
+    {
+      "game": 15,
+      "id": "klein15_boot",
+      "face": "",
+      "audio": "Luister goed. boot. Tik op het juiste plaatje.",
+      "choices": [
+        "⛵",
+        "👃",
+        "🌹"
+      ],
+      "word": "boot"
+    },
+    {
+      "game": 16,
+      "id": "klein16_boot",
+      "face": "⛵",
+      "audio": "boot. bij. Hoor je dezelfde klank vooraan? Tik op de eerste letter van boot.",
+      "choices": [
+        "b",
+        "n",
+        "r"
+      ],
+      "word": "boot"
+    },
+    {
+      "game": 17,
+      "id": "klein17_boot",
+      "face": "",
+      "audio": "Wat rijmt op rood? Luister. rood. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "⛵",
+        "👃",
+        "🌹"
+      ],
+      "word": "boot"
+    },
+    {
+      "game": 18,
+      "id": "klein18_boot",
+      "face": "⛵",
+      "audio": "Kijk naar de letters. Luister. boot. Tik op het woord boot.",
+      "choices": [
+        "boot",
+        "neus",
+        "roos"
+      ],
+      "word": "boot"
+    },
+    {
+      "game": 15,
+      "id": "klein15_kip",
+      "face": "",
+      "audio": "Luister goed. kip. Tik op het juiste plaatje.",
+      "choices": [
+        "🐔",
+        "🐻",
+        "🖊️"
+      ],
+      "word": "kip"
+    },
+    {
+      "game": 16,
+      "id": "klein16_kip",
+      "face": "🐔",
+      "audio": "kip. kaas. Hoor je dezelfde klank vooraan? Tik op de eerste letter van kip.",
+      "choices": [
+        "k",
+        "b",
+        "p"
+      ],
+      "word": "kip"
+    },
+    {
+      "game": 17,
+      "id": "klein17_kip",
+      "face": "",
+      "audio": "Wat rijmt op lip? Luister. lip. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🐔",
+        "🐻",
+        "🖊️"
+      ],
+      "word": "kip"
+    },
+    {
+      "game": 18,
+      "id": "klein18_kip",
+      "face": "🐔",
+      "audio": "Kijk naar de letters. Luister. kip. Tik op het woord kip.",
+      "choices": [
+        "kip",
+        "beer",
+        "pen"
+      ],
+      "word": "kip"
+    },
+    {
+      "game": 15,
+      "id": "klein15_peer",
+      "face": "",
+      "audio": "Luister goed. peer. Tik op het juiste plaatje.",
+      "choices": [
+        "🍐",
+        "🌙",
+        "🐄"
+      ],
+      "word": "peer"
+    },
+    {
+      "game": 16,
+      "id": "klein16_peer",
+      "face": "🍐",
+      "audio": "peer. pet. Hoor je dezelfde klank vooraan? Tik op de eerste letter van peer.",
+      "choices": [
+        "p",
+        "m",
+        "k"
+      ],
+      "word": "peer"
+    },
+    {
+      "game": 17,
+      "id": "klein17_peer",
+      "face": "",
+      "audio": "Wat rijmt op meer? Luister. meer. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🍐",
+        "🌙",
+        "🐄"
+      ],
+      "word": "peer"
+    },
+    {
+      "game": 18,
+      "id": "klein18_peer",
+      "face": "🍐",
+      "audio": "Kijk naar de letters. Luister. peer. Tik op het woord peer.",
+      "choices": [
+        "peer",
+        "maan",
+        "koe"
+      ],
+      "word": "peer"
+    },
+    {
+      "game": 15,
+      "id": "klein15_tas",
+      "face": "",
+      "audio": "Luister goed. tas. Tik op het juiste plaatje.",
+      "choices": [
+        "👜",
+        "🐱",
+        "🚌"
+      ],
+      "word": "tas"
+    },
+    {
+      "game": 16,
+      "id": "klein16_tas",
+      "face": "👜",
+      "audio": "tas. teen. Hoor je dezelfde klank vooraan? Tik op de eerste letter van tas.",
+      "choices": [
+        "t",
+        "k",
+        "b"
+      ],
+      "word": "tas"
+    },
+    {
+      "game": 17,
+      "id": "klein17_tas",
+      "face": "",
+      "audio": "Wat rijmt op jas? Luister. jas. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "👜",
+        "🐱",
+        "🚌"
+      ],
+      "word": "tas"
+    },
+    {
+      "game": 18,
+      "id": "klein18_tas",
+      "face": "👜",
+      "audio": "Kijk naar de letters. Luister. tas. Tik op het woord tas.",
+      "choices": [
+        "tas",
+        "kat",
+        "bus"
+      ],
+      "word": "tas"
+    },
+    {
+      "game": 15,
+      "id": "klein15_boom",
+      "face": "",
+      "audio": "Luister goed. boom. Tik op het juiste plaatje.",
+      "choices": [
+        "🌳",
+        "☀️",
+        "🧦"
+      ],
+      "word": "boom"
+    },
+    {
+      "game": 16,
+      "id": "klein16_boom",
+      "face": "🌳",
+      "audio": "boom. boek. Hoor je dezelfde klank vooraan? Tik op de eerste letter van boom.",
+      "choices": [
+        "b",
+        "z",
+        "s"
+      ],
+      "word": "boom"
+    },
+    {
+      "game": 17,
+      "id": "klein17_boom",
+      "face": "",
+      "audio": "Wat rijmt op droom? Luister. droom. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🌳",
+        "☀️",
+        "🧦"
+      ],
+      "word": "boom"
+    },
+    {
+      "game": 18,
+      "id": "klein18_boom",
+      "face": "🌳",
+      "audio": "Kijk naar de letters. Luister. boom. Tik op het woord boom.",
+      "choices": [
+        "boom",
+        "zon",
+        "sok"
+      ],
+      "word": "boom"
+    },
+    {
+      "game": 15,
+      "id": "klein15_muis",
+      "face": "",
+      "audio": "Luister goed. muis. Tik op het juiste plaatje.",
+      "choices": [
+        "🐭",
+        "🐟",
+        "👁️"
+      ],
+      "word": "muis"
+    },
+    {
+      "game": 16,
+      "id": "klein16_muis",
+      "face": "🐭",
+      "audio": "muis. maan. Hoor je dezelfde klank vooraan? Tik op de eerste letter van muis.",
+      "choices": [
+        "m",
+        "v",
+        "o"
+      ],
+      "word": "muis"
+    },
+    {
+      "game": 17,
+      "id": "klein17_muis",
+      "face": "",
+      "audio": "Wat rijmt op huis? Luister. huis. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🐭",
+        "🐟",
+        "👁️"
+      ],
+      "word": "muis"
+    },
+    {
+      "game": 18,
+      "id": "klein18_muis",
+      "face": "🐭",
+      "audio": "Kijk naar de letters. Luister. muis. Tik op het woord muis.",
+      "choices": [
+        "muis",
+        "vis",
+        "oog"
+      ],
+      "word": "muis"
+    },
+    {
+      "game": 15,
+      "id": "klein15_oog",
+      "face": "",
+      "audio": "Luister goed. oog. Tik op het juiste plaatje.",
+      "choices": [
+        "👁️",
+        "⚽",
+        "⛵"
+      ],
+      "word": "oog"
+    },
+    {
+      "game": 16,
+      "id": "klein16_oog",
+      "face": "👁️",
+      "audio": "oog. oor. Hoor je dezelfde klank vooraan? Tik op de eerste letter van oog.",
+      "choices": [
+        "o",
+        "b",
+        "n"
+      ],
+      "word": "oog"
+    },
+    {
+      "game": 17,
+      "id": "klein17_oog",
+      "face": "",
+      "audio": "Wat rijmt op hoog? Luister. hoog. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "👁️",
+        "⚽",
+        "⛵"
+      ],
+      "word": "oog"
+    },
+    {
+      "game": 18,
+      "id": "klein18_oog",
+      "face": "👁️",
+      "audio": "Kijk naar de letters. Luister. oog. Tik op het woord oog.",
+      "choices": [
+        "oog",
+        "bal",
+        "boot"
+      ],
+      "word": "oog"
+    },
+    {
+      "game": 15,
+      "id": "klein15_neus",
+      "face": "",
+      "audio": "Luister goed. neus. Tik op het juiste plaatje.",
+      "choices": [
+        "👃",
+        "🌹",
+        "🐔"
+      ],
+      "word": "neus"
+    },
+    {
+      "game": 16,
+      "id": "klein16_neus",
+      "face": "👃",
+      "audio": "neus. noot. Hoor je dezelfde klank vooraan? Tik op de eerste letter van neus.",
+      "choices": [
+        "n",
+        "r",
+        "k"
+      ],
+      "word": "neus"
+    },
+    {
+      "game": 17,
+      "id": "klein17_neus",
+      "face": "",
+      "audio": "Wat rijmt op reus? Luister. reus. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "👃",
+        "🌹",
+        "🐔"
+      ],
+      "word": "neus"
+    },
+    {
+      "game": 18,
+      "id": "klein18_neus",
+      "face": "👃",
+      "audio": "Kijk naar de letters. Luister. neus. Tik op het woord neus.",
+      "choices": [
+        "neus",
+        "roos",
+        "kip"
+      ],
+      "word": "neus"
+    },
+    {
+      "game": 15,
+      "id": "klein15_beer",
+      "face": "",
+      "audio": "Luister goed. beer. Tik op het juiste plaatje.",
+      "choices": [
+        "🐻",
+        "🖊️",
+        "🍐"
+      ],
+      "word": "beer"
+    },
+    {
+      "game": 16,
+      "id": "klein16_beer",
+      "face": "🐻",
+      "audio": "beer. bal. Hoor je dezelfde klank vooraan? Tik op de eerste letter van beer.",
+      "choices": [
+        "b",
+        "p",
+        "m"
+      ],
+      "word": "beer"
+    },
+    {
+      "game": 17,
+      "id": "klein17_beer",
+      "face": "",
+      "audio": "Wat rijmt op veer? Luister. veer. Tik op het plaatje dat rijmt.",
+      "choices": [
+        "🐻",
+        "🖊️",
+        "🍐"
+      ],
+      "word": "beer"
+    },
+    {
+      "game": 18,
+      "id": "klein18_beer",
+      "face": "🐻",
+      "audio": "Kijk naar de letters. Luister. beer. Tik op het woord beer.",
+      "choices": [
+        "beer",
+        "pen",
+        "peer"
+      ],
+      "word": "beer"
+    }
+  ],
+  "voice": {
+    "hello": "Tik op de gele knop om te spelen. Of kies een plaatje.",
+    "yes": "Goed zo! Tik op de pijl.",
+    "retry": "Probeer nog eens. Tik op de luidspreker om opnieuw te luisteren.",
+    "done": "Wat knap! Tik op het huisje.",
+    "help": "Kijk naar het groene vakje. Tik erop."
+  }
 }

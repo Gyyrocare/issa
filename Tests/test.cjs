@@ -9,7 +9,7 @@ for(const [list,field,min] of [[db.words,"w",600],[db.sentences,"text",200]]) {
 }
 const e={DATA:db}; vm.runInNewContext(fs.readFileSync("App/Engine.js","utf8"),e);
 for(let s=0;s<200;s++) assert(e.plan(s).every(i=>i>=0&&i<15));
-const clips=db.course.listening;
+const clips=db.course.listening.filter(o=>!o.year);
 assert.equal(new Set(clips.map(c=>c.id)).size,30);
 for(const c of clips) {
     assert.equal(new Set(c.choices).size,3);
@@ -21,7 +21,7 @@ for(let g=0;g<15;g++)for(let l=1;l<=3;l++)for(let i=0;i<250;i++) {
     const q=e.exercise(g,l,db);
     kinds.add(q.kind);
     if(g===14) {
-        const c=clips.find(o=>o.id===q.clip);
+        const c=db.course.listening.find(o=>o.id===q.clip);
         assert.equal(q.audio,c.story+" "+c.question);
         assert.equal(q.answer,c.choices[0]);
         assert.equal(q.kind,"listen");
@@ -86,3 +86,24 @@ assert.equal(send("finish",{today:201}).state.sessions,200);
 db.course.themes.push({title:"Test",source:"extra",cards:[["A","B","C","D","E","F"]]});
 assert.equal(send("next",{mode:9,theme:1,index:0,today:201}).card.answer,"C");
 console.log("200 sessions / 2400 responses / 15 games / new JSON theme OK");
+
+const {listening,little,voice}=db.course;
+const names=[...little,...listening].map(o=>o.id).concat(Object.keys(voice));
+assert.equal(names.length,187);
+assert.equal(new Set(names).size,names.length);
+for(const id of names) assert(fs.statSync("App/Luisteren/"+id+".m4a").size>4000);
+for(const c of little.concat(listening)) assert.equal(new Set(c.choices).size,3);
+for(const year of [0,2,3,4]){
+    let state=e.startState();
+    for(let i=0;i<480;i++){
+        const card=e.nextCard(state,-1,i%12,1,db,-1,year);
+        assert.equal(card.kind==="little",year===0);
+        if(!year) assert(card.audio && card.clip && card.choices.includes(card.answer));
+        if(card.game===14) assert.equal(listening.find(x=>x.id===card.clip).year||2,year);
+        if(card.game===19) assert(year>=3 && Number(card.answer)<= (year===3?1000:10000));
+        e.record(state,card,0,false,1);
+    }
+    assert(state.stats[year===0?18:14].total>=80);
+    if(year>=3) assert(state.stats[19].total>=100);
+}
+console.log("4 tracks / 187 recordings / 1920 additional cards OK");

@@ -15,7 +15,7 @@ const months="januari februari maart april mei juni juli augustus september okto
 const days=[31,28,31,30,31,30,31,31,30,31,30,31];
 const pad=n=>String(n).padStart(2,"0");
 const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g," ").replace(/[.!?]$/,"");
-function exercise(g,l,db,theme=-1) {
+function exercise(g,l,db,theme=-1,year=2) {
     const {words,sentences,course}=db;
     const q={game:g,level:l,kind:"number",prompt:"",face:"",answer:"",hint:"",
         choices:[],items:[],audio:"",source:course.games[g][3]};
@@ -172,10 +172,37 @@ function exercise(g,l,db,theme=-1) {
         return make("Zet de klok juist.",label,h+":"+pad(m),"De grote wijzer toont de minuten.",null,"clock");
     }
     case 14: {
-        const clip=pick(course.listening.filter(o=>o.level===l));
+        const clip=pick(course.listening.filter(o=>o.level===l&&(o.year||2)===year));
         q.clip=clip.id;
         q.audio=clip.story+" "+clip.question;
         return make("Luister en kies.",clip.icon,clip.choices[0],clip.question,clip.choices.slice(1),"listen");
+    }
+    case 15: case 16: case 17: case 18: {
+        const c=pick(course.little.filter(x=>x.game===g));
+        q.clip=c.id;
+        q.audio=c.audio;
+        const opts=shuffled(c.choices.slice(1)).slice(0,l===1?1:2);
+        return make(course.games[g][0],c.face,c.choices[0],c.word,opts,"little");
+    }
+    case 19: {
+        const limit=year===4?10000:1000;
+        const a=int(100,limit/2), b=int(10,a-1), x=int(2,9), y=int(2,year===4?25:10);
+        switch(int(0,l+2)){
+        case 0: return make("Tel op.",a+" + "+b,a+b,"Tel eerst de honderdtallen op.");
+        case 1: return make("Trek af.",a+" − "+b,a-b,"Splits het tweede getal.");
+        case 2: return make("Reken uit.",x+" × "+y,x*y,"Tel gelijke groepjes op.");
+        case 3: return make("Verdeel eerlijk.",x*y+" : "+x,y,"Welke tafel past hierbij?");
+        case 4: {
+            const left=int(1,x);
+            return make("Hoeveel blijven er over?",x+" dozen met elk "+y+" peren. Je eet "+left+" peren op.",x*y-left,"Vermenigvuldig eerst. Trek dan af.");
+        }
+        default:
+            if(year===4) {
+                const den=pick([3,4,5,8]), num=int(1,den-1);
+                return make("Bereken het deel.",num+"/"+den+" van "+den*y,num*y,"Deel door de noemer en vermenigvuldig met de teller.");
+            }
+            return make("Hoeveel centimeter?",x+" m en "+y+" cm",100*x+y,"Een meter is honderd centimeter.");
+        }
     }
     case 13:
         return make("Betaal gepast.",n+" euro",n,"Gebruik eerst de grootste biljetten die passen.",null,"cash");
@@ -189,17 +216,31 @@ function plan(session) {
     const discovery=[[0,1,5,8,9],[2,3,5,6,7],[3,6,10,11,7],[12,13,4,11,10]][phase];
     return [pool[session%5], [5,6,7,9,8][session%5], discovery[(session+Math.floor(session/5))%5],8];
 }
-function nextCard(state,mode,index,today,db,theme) {
+function nextCard(state,mode,index,today,db,theme,year=2) {
     const due=state.queue.filter(r=>r.day<=today).sort((a,b)=>a.day-b.day);
     if((mode===-2||mode===-1&&index%3===0)&&due.length)
         return {...due[0].card,review:true};
-    const game=mode>=0?mode:index%12===4?14:plan(state.sessions)[Math.floor(index/3)%4];
+    const cycle=year===0?[15,16,15,17,18,16]:year>2?[14,19,7,14,19,8,14,6,19,14,5,9]:null;
+    const game=mode>=0?mode:cycle?cycle[index%cycle.length]:
+        index%4===1?14:plan(state.sessions)[Math.floor(index/3)%4];
     const stat=state.stats[game];
     const level=stat?stat.level:1;
+    if(game===14||game>=15&&game<=18) {
+        const pool=game===14?db.course.listening.filter(o=>(o.year||2)===year):
+            db.course.little.filter(o=>o.game===game);
+        // Prefer unseen stories, then return to them with a different question.
+        const recent=state.recent.slice(0,6).join("|");
+        const fresh=pool.filter(o=>!recent.includes(o.story||o.word));
+        const available=fresh.length?fresh:pool;
+        const ranked=available.filter(o=>!o.level||o.level===level);
+        const c=pick(ranked.length?ranked:available);
+        const subset=game===14?{listening:[c]}:{little:[c]};
+        return exercise(game,c.level||level,{...db,course:{...db.course,...subset}},theme,year);
+    }
     let q;
     for(let i=0;i<12;i++){
         const cap=mode===-1&&state.sessions<50&&[0,1,2,3,4].includes(game)?1:3;
-        q=exercise(game,Math.min(level,cap),db,theme);
+        q=exercise(game,Math.min(level,cap),db,theme,year);
         if(!state.recent.includes(key(q))) break;
     }
     return q;
@@ -229,9 +270,9 @@ function record(state,q,mistakes,help,today,seconds) {
 }
 function startState(){return {sessions:0,stats:{},queue:[],recent:[],readings:[]};}
 function respond(input) {
-    const {action,state,mode,index,today,card,answer,mistakes,help,seconds,theme}=JSON.parse(input);
+    const {action,state,mode,index,today,card,answer,mistakes,help,seconds,theme,year}=JSON.parse(input);
     let s=state||startState(), result={};
-    if(action==="next") result.card=nextCard(s,mode,index,today,DATA,theme);
+    if(action==="next") result.card=nextCard(s,mode,index,today,DATA,theme,year);
     if(action==="check") {
         result.right=norm(answer)===norm(card.answer);
         if(result.right) record(s,card,mistakes,help,today,seconds);
