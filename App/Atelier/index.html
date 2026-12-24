@@ -65,7 +65,7 @@ function save(){
   $('warning').textContent='';
  }catch{$('warning').textContent='Opslaan mislukt'}
 }
-function art(n,paint=null){
+function art(n,paint=null,detail=false){
  const parts=[];
  function add(shape,c,locked=false){
   const i=parts.length, fill=locked||!paint?palette[c]:(paint[i]||'#fff');
@@ -96,6 +96,18 @@ function art(n,paint=null){
   path('M39 112 Q11 73 59 65 C53 6 145 8 146 55 Q206 38 204 91 Q207 116 171 116 Z',11);
   path('M-8 477 Q110 368 328 474 Q488 353 610 447 V610 H-8Z',n===3?6:3);
   path('M-8 555 Q180 432 358 546 Q498 474 610 515 V610 H-8Z',4);
+ }
+ if(detail){
+  // Continuous trails through the sky and ground help match similar tiles.
+  parts.push('<g fill="none" stroke="'+(n===1?'#eedffa':'#ffffff')+'" stroke-width="3" opacity=".65">');
+  for(let k=0;k<8;k++){
+   const y=k*80+24;
+   parts.push('<path stroke-dasharray="6 9" d="M-10 '+y+' q95 -65 202 0 t212 0 t212 0"/>');
+  }
+  parts.push('</g>');
+  for(const [x,y] of [[253,57],[356,89],[40,229],[550,316],[63,421],[417,569],[570,98],[110,555],[284,541]]){
+   parts.push('<path d="M'+x+' '+y+' q7 -9 14 2 q7 -11 14 -2" stroke="'+(n===1?'#fff':'#16344b')+'" opacity=".65" fill="none" stroke-width="3"/>');
+  }
  }
  switch(n){
  case 0:
@@ -180,19 +192,22 @@ function openPage(i){
  if(mode==='puzzle')setupPuzzle();else setupPaper();
  say(mode);
 }
-let paper;
+let paper,baseLayer;
 function setupPaper(){
  paper=state.pages[page]||{fill:{},lines:[]};
  $('actions').innerHTML=btn('↶','back(false)','Ongedaan maken')+btn('↷','back(true)','Opnieuw')+btn('🗑️','clearPage()','Leeg blad');
  $('board').innerHTML=(mode==='paint'?art(page,paper.fill):'')+'<canvas width="1200" height="1200"></canvas>';
  const b=$('board');
  b.onpointerdown=e=>{
-  if(!e.isPrimary||draft)return;
+  if(!e.isPrimary||draft||$('actions').children.length<3)return;
   if(tool==='fill'){
    const zone=e.target.dataset.zone;
    if(zone===undefined||paper.fill[zone]===palette[color])return;
    change({fill:{...paper.fill,[zone]:palette[color]},lines:paper.lines});return;
   }
+  baseLayer=document.createElement('canvas');
+  baseLayer.width=baseLayer.height=1200;
+  baseLayer.getContext('2d').drawImage(b.querySelector('canvas'),0,0);
   b.setPointerCapture(e.pointerId);
   draft={kind:tool,c:palette[color],w:width,s:stamp,points:[point(e)]};
   repaint();
@@ -201,7 +216,7 @@ function setupPaper(){
   if(!e.isPrimary||!draft||tool==='stamp')return;
   const [x,y]=point(e),[a,b]=draft.points.at(-1);
   if(Math.hypot(x-a,y-b)<1.5)return;
-  draft.points.push([x,y]);repaint();
+  draft.points.push([x,y]);liveStroke();
  };
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{
   if(!draft||!e.isPrimary)return;
@@ -221,10 +236,17 @@ function back(forward){
  if(!src.length)return;
  (forward?undo:redo).push(paper);paper=src.pop();commit();
 }
-function clearPage(){change({fill:{},lines:[]})}
+function clearPage(){
+ if(!paper.lines.length&&!Object.keys(paper.fill).length)return;
+ $('actions').innerHTML=btn('✕','setupPaper()','Terug')+btn('✓','change({fill:{},lines:[]});setupPaper()','Leeg blad','on');
+}
 function commit(){
  if(paper.lines.length||Object.keys(paper.fill).length)state.pages[page]=paper;else delete state.pages[page];
  save();repaint();
+}
+function liveStroke(){
+ const cv=$('board').querySelector('canvas');
+ renderLines(cv,[],draft,baseLayer);
 }
 function repaint(){
  for(const zone of $('board').querySelectorAll('[data-zone]'))zone.setAttribute('fill',paper.fill[zone.dataset.zone]||'white');
@@ -232,9 +254,11 @@ function repaint(){
  $('actions').children[0].disabled=!undo.length;$('actions').children[1].disabled=!redo.length;
 }
 const stamps=['🌟','🌷','🐞','🦋','🌈','💜'];
-function renderLines(cv,lines,current){
+function renderLines(cv,lines,current,base){
  const ctx=cv.getContext('2d'),scale=cv.width/600;
  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,600,600);
+ ctx.globalCompositeOperation='source-over';
+ if(base)ctx.drawImage(base,0,0,600,600);
  ctx.lineCap=ctx.lineJoin='round';
  for(const l of (current?lines.concat(current):lines)){
   const [x,y]=l.points[0];
@@ -285,7 +309,7 @@ function setupPuzzle(){
  const img=new Image();
  picture=null;
  img.onload=()=>{if(b===$('board')){picture=img;paintPuzzle()}};
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(page).replace('<svg ','<svg width="1400" height="1400" '));
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(page,null,n>=25).replace('<svg ','<svg width="1400" height="1400" '));
  b.onpointerdown=e=>{
   if(!e.isPrimary||preview||!picture||count(pieces)===n)return;
   const pos=position(e);if(pos<0)return;

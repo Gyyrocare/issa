@@ -38,7 +38,14 @@ with sync_playwright() as pw:
     p.locator('#gallery button').first.tap()
     assert ev('paper.lines.length')==3
     ev("chooser('draw');openPage(6)")
-    tap(.65,.44)
+    rect=p.locator('#board').bounding_box()
+    p.mouse.move(rect['x']+20,rect['y']+40)
+    p.mouse.down()
+    p.mouse.move(rect['x']+200,rect['y']+150,steps=12)
+    p.mouse.up()
+    assert ev('paper.lines[0].points.length')>5
+    ev("clearPage(); setupPaper()")
+
     assert ev('state.pages[6].lines.length')==1
     ev("chooser('puzzle');pickSize(100);openPage(2)")
     wait('picture!==null')
