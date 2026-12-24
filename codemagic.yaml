@@ -9,7 +9,11 @@ workflows:
     scripts:
       - name: Vérifier les exercices
         script: |
+          set -e
           node Tests/test.cjs
+          sed '/^import SwiftUI/,$d' App/Books.swift > /tmp/leesclub.swift
+          cat Tests/books.swift >> /tmp/leesclub.swift
+          swift /tmp/leesclub.swift
       - name: Compiler pour iPhone
         script: |
           set -euo pipefail
@@ -27,7 +31,7 @@ workflows:
           done
           test "$(find "$app/Luisteren" -name '*.m4a' | wc -l | tr -d ' ')" = 207
           test -s "$app/Atelier/index.html"
-          test "$(find "$app/Atelier" -name '*.m4a' | wc -l | tr -d ' ')" = 22
+          test "$(find "$app/Atelier" -name '*.m4a' | wc -l | tr -d ' ')" = 51
           test "$(plutil -extract UIDeviceFamily.1 raw "$app/Info.plist")" = 2
           plutil -lint "$app/Info.plist"
           lipo -verify_arch arm64 "$app/Leerpret"

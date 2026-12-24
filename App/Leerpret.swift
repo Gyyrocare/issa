@@ -62,6 +62,7 @@ struct Home: View {
     @EnvironmentObject var school: School
     @State private var parents = false
     @State private var studio: StudioMode?
+    @State private var libraryOpen = false
     @State private var themes = false
     private var session: Int { min(199, school.progress.sessions) }
     var body: some View {
@@ -122,6 +123,20 @@ struct Home: View {
                         school.start(-1)
                     }.buttonStyle(Tile(bg: sun))
                 }.foregroundStyle(.white).panel(pine)
+                Button {
+                    school.stopAudio()
+                    libraryOpen = true
+                } label: {
+                    HStack {
+                        Text("📚").font(.largeTitle)
+                        VStack(alignment:.leading) {
+                            Text("Leesclub").font(.title2.bold())
+                            Text("Verhalen, vragen en hardop lezen").font(.subheadline)
+                        }
+                        Spacer()
+                        Image(systemName:"chevron.right")
+                    }
+                }.buttonStyle(Tile(bg:mint))
                 }
                 if school.due > 0 {
                     Button("🔁  Nog eens oefenen · \(school.due)") { school.start(-2) }.buttonStyle(Tile(bg: mint))
@@ -143,6 +158,7 @@ struct Home: View {
                 }
             }.padding(18).frame(maxWidth: 940).frame(maxWidth: .infinity)
         }
+        .fullScreenCover(isPresented:$libraryOpen) { Bookshelf() }
         .fullScreenCover(item: $studio) { mode in
             Studio(mode: mode)
         }
@@ -269,7 +285,7 @@ struct Report: View {
         NavigationStack {
             List {
                 overview
-                if school.little { StudioSummary() }
+                if school.little { StudioSummary() } else { ReadingReport(year:school.year,period:period) }
                 Section("Parcours complet") {
                     Text("\(school.progress.sessions) séances sur 200")
                     Text("\(school.due) révisions à faire aujourd’hui")
@@ -295,7 +311,7 @@ struct Report: View {
                     }
                 }
                 if !school.little { Section("Lecture à voix haute") {
-                    Text("Écoutez la lecture et vérifiez sa précision. À 60 secondes ou moins, proposez un autre texte. Sinon, relisez tranquillement. Le minuteur est facultatif.")
+                    Text("Écoutez la lecture et vérifiez sa précision. Relisez le même texte en respectant les pauses et la ponctuation. Le minuteur est facultatif.")
                     ForEach(school.progress.readings.indices,id: \.self) { i in
                         let r = school.progress.readings[i]
                         VStack(alignment: .leading) {

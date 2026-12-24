@@ -1,0 +1,830 @@
+[
+  {
+    "id": "boek1",
+    "title": "⚽ De bal in de tuin",
+    "text": "Sam trapt de bal over het hek. De bal valt in de tuin van de buurman. Sam belt aan. De buurman geeft de bal terug. Nu speelt Sam op het plein.",
+    "level": 1,
+    "word": "hek",
+    "meaning": "een afsluiting",
+    "quiz": [
+      {
+        "prompt": "Waar valt de bal?",
+        "choices": [
+          "in de tuin",
+          "op het dak",
+          "in de beek"
+        ],
+        "evidence": "De bal valt in de tuin van de buurman."
+      },
+      {
+        "prompt": "Wat doet Sam voor hij de bal terugkrijgt?",
+        "choices": [
+          "Hij belt aan.",
+          "Hij gaat naar huis.",
+          "Hij klimt op het hek."
+        ],
+        "evidence": "Sam belt aan."
+      },
+      {
+        "prompt": "Wie geeft de bal terug?",
+        "choices": [
+          "de buurman",
+          "zijn zus",
+          "de juf"
+        ],
+        "evidence": "De buurman geeft de bal terug."
+      },
+      {
+        "prompt": "Waarom gaat Sam naar het plein?",
+        "choices": [
+          "Daar is meer plaats om te trappen.",
+          "Hij wil gaan slapen.",
+          "Hij zoekt een boek."
+        ],
+        "evidence": "Sam trapt de bal over het hek."
+      }
+    ]
+  },
+  {
+    "id": "boek2",
+    "title": "🐾 Wie was hier?",
+    "text": "Er ligt sneeuw op het pad. Fien ziet kleine sporen. Ze volgt ze tot bij de schuur. Daar zit poes Mies. Haar pootjes zijn nog nat. Fien haalt een doek.",
+    "level": 1,
+    "word": "sporen",
+    "meaning": "afdrukken die achterblijven",
+    "quiz": [
+      {
+        "prompt": "Wat ligt er op het pad?",
+        "choices": [
+          "sneeuw",
+          "zand",
+          "hooi"
+        ],
+        "evidence": "Er ligt sneeuw op het pad."
+      },
+      {
+        "prompt": "Waar zit Mies?",
+        "choices": [
+          "bij de schuur",
+          "onder het bed",
+          "in de klas"
+        ],
+        "evidence": "Daar zit poes Mies."
+      },
+      {
+        "prompt": "Van wie zijn de sporen waarschijnlijk?",
+        "choices": [
+          "van Mies",
+          "van een olifant",
+          "van een vis"
+        ],
+        "evidence": "Haar pootjes zijn nog nat."
+      },
+      {
+        "prompt": "Wat wil Fien met de doek doen?",
+        "choices": [
+          "de pootjes drogen",
+          "de vloer verven",
+          "een bal maken"
+        ],
+        "evidence": "Haar pootjes zijn nog nat."
+      }
+    ]
+  },
+  {
+    "id": "boek3",
+    "title": "🎒 De lege doos",
+    "text": "Bo opent zijn boekentas. Zijn brooddoos is leeg. Op tafel ligt nog een zak met brood. Bo stopt twee sneetjes in de doos. Hij doet er kaas bij. Nu kan hij naar school.",
+    "level": 1,
+    "word": "sneetjes",
+    "meaning": "dunne stukken brood",
+    "quiz": [
+      {
+        "prompt": "Wat is eerst leeg?",
+        "choices": [
+          "de brooddoos",
+          "de zak",
+          "de boekentas"
+        ],
+        "evidence": "Zijn brooddoos is leeg."
+      },
+      {
+        "prompt": "Waar ligt het brood?",
+        "choices": [
+          "op tafel",
+          "in de kast",
+          "op de grond"
+        ],
+        "evidence": "Op tafel ligt nog een zak met brood."
+      },
+      {
+        "prompt": "Hoeveel sneetjes neemt Bo?",
+        "choices": [
+          "twee",
+          "drie",
+          "één"
+        ],
+        "evidence": "Bo stopt twee sneetjes in de doos."
+      },
+      {
+        "prompt": "Wat maakt Bo klaar?",
+        "choices": [
+          "zijn middagmaal",
+          "een cadeau",
+          "een spel"
+        ],
+        "evidence": "Hij doet er kaas bij."
+      }
+    ]
+  },
+  {
+    "id": "boek4",
+    "title": "🌱 Een klein zaadje",
+    "text": "Noor doet wat aarde in een pot. Ze duwt een boon in de aarde. Elke dag geeft ze een beetje water. Na een week ziet ze iets groens. Het is een klein plantje.",
+    "level": 1,
+    "word": "aarde",
+    "meaning": "grond waarin planten groeien",
+    "quiz": [
+      {
+        "prompt": "Wat stopt Noor in de aarde?",
+        "choices": [
+          "een boon",
+          "een steen",
+          "een blad"
+        ],
+        "evidence": "Ze duwt een boon in de aarde."
+      },
+      {
+        "prompt": "Hoe vaak geeft ze water?",
+        "choices": [
+          "elke dag",
+          "nooit",
+          "één keer per jaar"
+        ],
+        "evidence": "Elke dag geeft ze een beetje water."
+      },
+      {
+        "prompt": "Wat ziet ze na een week?",
+        "choices": [
+          "een plantje",
+          "een tak met appels",
+          "een bloem in een vaas"
+        ],
+        "evidence": "Het is een klein plantje."
+      },
+      {
+        "prompt": "Wat deed ze eerst?",
+        "choices": [
+          "de pot vullen",
+          "water geven",
+          "een plantje zien"
+        ],
+        "evidence": "Noor doet wat aarde in een pot."
+      }
+    ]
+  },
+  {
+    "id": "boek5",
+    "title": "🧤 Twee handen",
+    "text": "Het is koud op de speelplaats. Vic heeft maar één want aan. Hij kijkt in zijn jas. Daar voelt hij iets zachts. Het is de andere want. Nu zijn beide handen warm.",
+    "level": 1,
+    "word": "beide",
+    "meaning": "alle twee",
+    "quiz": [
+      {
+        "prompt": "Waar is Vic?",
+        "choices": [
+          "op de speelplaats",
+          "in de bus",
+          "in bed"
+        ],
+        "evidence": "Het is koud op de speelplaats."
+      },
+      {
+        "prompt": "Hoeveel wanten draagt hij eerst?",
+        "choices": [
+          "één",
+          "twee",
+          "geen"
+        ],
+        "evidence": "Vic heeft maar één want aan."
+      },
+      {
+        "prompt": "Hoe voelt de want in zijn jas?",
+        "choices": [
+          "zacht",
+          "hard",
+          "nat"
+        ],
+        "evidence": "Daar voelt hij iets zachts."
+      },
+      {
+        "prompt": "Waarom zijn zijn handen nu warm?",
+        "choices": [
+          "Hij heeft twee wanten aan.",
+          "De zon schijnt fel.",
+          "Hij zit bij het vuur."
+        ],
+        "evidence": "Nu zijn beide handen warm."
+      }
+    ]
+  },
+  {
+    "id": "boek6",
+    "title": "🕯️ Het licht valt uit",
+    "text": "Mia leest in de zetel. Opeens wordt het donker. Ook de lamp in de gang is uit. Papa geeft haar een zaklamp. Mia schijnt op haar boek. Ze leest de laatste zin.",
+    "level": 1,
+    "word": "opeens",
+    "meaning": "plots",
+    "quiz": [
+      {
+        "prompt": "Waar zit Mia?",
+        "choices": [
+          "in de zetel",
+          "op de trap",
+          "in de tuin"
+        ],
+        "evidence": "Mia leest in de zetel."
+      },
+      {
+        "prompt": "Wat krijgt ze van papa?",
+        "choices": [
+          "een zaklamp",
+          "een kaars",
+          "een boek"
+        ],
+        "evidence": "Papa geeft haar een zaklamp."
+      },
+      {
+        "prompt": "Wat doet ze na het schijnen?",
+        "choices": [
+          "de laatste zin lezen",
+          "naar buiten lopen",
+          "een lamp kopen"
+        ],
+        "evidence": "Ze leest de laatste zin."
+      },
+      {
+        "prompt": "Waarom helpt de zaklamp?",
+        "choices": [
+          "Ze ziet de letters weer.",
+          "Het boek wordt groter.",
+          "Het maakt muziek."
+        ],
+        "evidence": "Mia schijnt op haar boek."
+      }
+    ]
+  },
+  {
+    "id": "boek7",
+    "title": "🚲 De omweg",
+    "text": "Elke ochtend fietst Lotte met haar broer naar school. Vandaag staat er een bord voor de brug. De brug is dicht. Haar broer kent een pad langs de beek. Het pad is langer maar heel rustig. Als ze bij de school komen, gaat de bel net. Ze zijn nog op tijd.",
+    "level": 2,
+    "word": "omweg",
+    "meaning": "een langere weg naar dezelfde plek",
+    "quiz": [
+      {
+        "prompt": "Met wie fietst Lotte?",
+        "choices": [
+          "met haar broer",
+          "met haar zus",
+          "alleen"
+        ],
+        "evidence": "Elke ochtend fietst Lotte met haar broer naar school."
+      },
+      {
+        "prompt": "Waarom nemen ze een ander pad?",
+        "choices": [
+          "De brug is dicht.",
+          "Het regent.",
+          "Ze zoeken een winkel."
+        ],
+        "evidence": "De brug is dicht."
+      },
+      {
+        "prompt": "Hoe is het pad langs de beek?",
+        "choices": [
+          "lang en rustig",
+          "kort en druk",
+          "kort en glad"
+        ],
+        "evidence": "Het pad is langer maar heel rustig."
+      },
+      {
+        "prompt": "Hebben ze veel tijd over bij aankomst?",
+        "choices": [
+          "Nee, de bel gaat net.",
+          "Ja, nog een uur.",
+          "Ja, het is nog nacht."
+        ],
+        "evidence": "Als ze bij de school komen, gaat de bel net."
+      }
+    ]
+  },
+  {
+    "id": "boek8",
+    "title": "📚 De vreemde bladwijzer",
+    "text": "In de bib leent Adam een dik boek over dieren. Tussen twee bladen zit een foto van een hond met een rode strik. Op de achterkant staat een naam. Adam brengt de foto naar de balie. De man achter de balie kent de naam. Hij zal de eigenaar van de foto bellen.",
+    "level": 2,
+    "word": "eigenaar",
+    "meaning": "de persoon van wie iets is",
+    "quiz": [
+      {
+        "prompt": "Wat leent Adam?",
+        "choices": [
+          "een dierenboek",
+          "een strip over sport",
+          "een fotoalbum"
+        ],
+        "evidence": "In de bib leent Adam een dik boek over dieren."
+      },
+      {
+        "prompt": "Waar staat de naam?",
+        "choices": [
+          "achter op de foto",
+          "voor op het boek",
+          "op de strik"
+        ],
+        "evidence": "Op de achterkant staat een naam."
+      },
+      {
+        "prompt": "Wat doet Adam met de foto?",
+        "choices": [
+          "Hij geeft ze af.",
+          "Hij neemt ze mee.",
+          "Hij scheurt ze."
+        ],
+        "evidence": "Adam brengt de foto naar de balie."
+      },
+      {
+        "prompt": "Waarom is de naam handig?",
+        "choices": [
+          "Zo kan de man de foto terugbezorgen.",
+          "Zo kent hij de kleur van de hond.",
+          "Zo weet hij de prijs."
+        ],
+        "evidence": "De man achter de balie kent de naam."
+      }
+    ]
+  },
+  {
+    "id": "boek9",
+    "title": "🌧️ De plu van Lou",
+    "text": "Lou heeft een grote gele paraplu bij zich. Na school valt de regen met bakken uit de lucht. Bij de poort staat Jules zonder jas. Hij kijkt bezorgd naar de donkere wolken. Lou schuift wat op en houdt de plu tussen hen in. Samen stappen ze droog naar huis.",
+    "level": 2,
+    "word": "bezorgd",
+    "meaning": "bang dat er iets misgaat",
+    "quiz": [
+      {
+        "prompt": "Welke kleur heeft de plu?",
+        "choices": [
+          "geel",
+          "rood",
+          "blauw"
+        ],
+        "evidence": "Lou heeft een grote gele paraplu bij zich."
+      },
+      {
+        "prompt": "Wie staat bij de poort?",
+        "choices": [
+          "Jules",
+          "de juf",
+          "de bakker"
+        ],
+        "evidence": "Bij de poort staat Jules zonder jas."
+      },
+      {
+        "prompt": "Wat betekent regen met bakken?",
+        "choices": [
+          "heel veel regen",
+          "een paar druppels",
+          "sneeuw"
+        ],
+        "evidence": "Na school valt de regen met bakken uit de lucht."
+      },
+      {
+        "prompt": "Wat toont Lou door op te schuiven?",
+        "choices": [
+          "Lou wil delen.",
+          "Lou wil alleen zijn.",
+          "Lou is boos."
+        ],
+        "evidence": "Lou schuift wat op en houdt de plu tussen hen in."
+      }
+    ]
+  },
+  {
+    "id": "boek10",
+    "title": "🍎 Appels in de klas",
+    "text": "De klas maakt appelmoes. Eerst wassen de kinderen de appels. De juf snijdt ze in stukjes en haalt de pitten weg. Dan gaan de stukjes met wat water in een pot. Als de appels zacht zijn, mag Eli ze pletten. Na het afkoelen krijgt iedereen een kommetje.",
+    "level": 2,
+    "word": "pletten",
+    "meaning": "fijn drukken",
+    "quiz": [
+      {
+        "prompt": "Wat maken de kinderen?",
+        "choices": [
+          "appelmoes",
+          "appelsap",
+          "taart"
+        ],
+        "evidence": "De klas maakt appelmoes."
+      },
+      {
+        "prompt": "Wat doen ze voor het snijden?",
+        "choices": [
+          "de appels wassen",
+          "de appels pletten",
+          "proeven"
+        ],
+        "evidence": "Eerst wassen de kinderen de appels."
+      },
+      {
+        "prompt": "Wanneer mag Eli pletten?",
+        "choices": [
+          "als de appels zacht zijn",
+          "als ze nog aan de boom hangen",
+          "voor het wassen"
+        ],
+        "evidence": "Als de appels zacht zijn, mag Eli ze pletten."
+      },
+      {
+        "prompt": "Waarom wachten ze voor het proeven?",
+        "choices": [
+          "De moes is eerst te warm.",
+          "Ze moeten nog appels kopen.",
+          "De pot is leeg."
+        ],
+        "evidence": "Na het afkoelen krijgt iedereen een kommetje."
+      }
+    ]
+  },
+  {
+    "id": "boek11",
+    "title": "🎤 Het kleine podium",
+    "text": "Rana mag een versje opzeggen voor de klas. Thuis kent ze alle woorden. Voor de klas is ze de eerste zin plots kwijt. Haar vriend Sep fluistert het eerste woord. Rana haalt diep adem en begint opnieuw. Nu lukt het tot het einde. Ze knipoogt naar Sep.",
+    "level": 2,
+    "word": "fluistert",
+    "meaning": "praat heel zacht",
+    "quiz": [
+      {
+        "prompt": "Wat wil Rana opzeggen?",
+        "choices": [
+          "een versje",
+          "een som",
+          "een adres"
+        ],
+        "evidence": "Rana mag een versje opzeggen voor de klas."
+      },
+      {
+        "prompt": "Wat vergeet Rana?",
+        "choices": [
+          "het begin",
+          "het einde",
+          "de naam van Sep"
+        ],
+        "evidence": "Voor de klas is ze de eerste zin plots kwijt."
+      },
+      {
+        "prompt": "Hoe helpt Sep?",
+        "choices": [
+          "Hij zegt één woord zacht.",
+          "Hij roept alles.",
+          "Hij gaat weg."
+        ],
+        "evidence": "Haar vriend Sep fluistert het eerste woord."
+      },
+      {
+        "prompt": "Waarom knipoogt Rana waarschijnlijk?",
+        "choices": [
+          "om Sep te bedanken",
+          "omdat ze boos is",
+          "om te gaan slapen"
+        ],
+        "evidence": "Ze knipoogt naar Sep."
+      }
+    ]
+  },
+  {
+    "id": "boek12",
+    "title": "🐌 De trage gast",
+    "text": "Na een bui ligt er een glanzend spoor op het tuinpad. Ilias volgt het tot aan een blaadje sla. Onder het blad zit een slak met een gestreept huisje. Ilias tekent het diertje in zijn schrift. Wanneer hij weer opkijkt, is de slak weg. Een vers spoor loopt naar de haag.",
+    "level": 2,
+    "word": "glanzend",
+    "meaning": "het weerkaatst licht",
+    "quiz": [
+      {
+        "prompt": "Wat volgt Ilias?",
+        "choices": [
+          "een spoor",
+          "een vogel",
+          "een fiets"
+        ],
+        "evidence": "Ilias volgt het tot aan een blaadje sla."
+      },
+      {
+        "prompt": "Wat heeft strepen?",
+        "choices": [
+          "het slakkenhuisje",
+          "het schrift",
+          "de sla"
+        ],
+        "evidence": "Onder het blad zit een slak met een gestreept huisje."
+      },
+      {
+        "prompt": "Wat doet Ilias terwijl de slak vertrekt?",
+        "choices": [
+          "tekenen",
+          "rennen",
+          "eten"
+        ],
+        "evidence": "Ilias tekent het diertje in zijn schrift."
+      },
+      {
+        "prompt": "Waar kan hij de slak nu zoeken?",
+        "choices": [
+          "bij de haag",
+          "in de keuken",
+          "op het dak"
+        ],
+        "evidence": "Een vers spoor loopt naar de haag."
+      }
+    ]
+  },
+  {
+    "id": "boek13",
+    "title": "🏊 Een ander plan",
+    "text": "Op dinsdag zou de klas gaan zwemmen. Net voor het vertrek belt de badmeester naar school. Het water in het grote bad is te koud. De juf vraagt of de kinderen toch hun sportzak bij zich hebben. Even later staan ze in de turnzaal. Daar bouwen ze met banken en matten een lange baan. Na de les schrijft de juf op het bord dat ze vrijdag opnieuw zullen proberen te gaan zwemmen.",
+    "level": 3,
+    "word": "vertrek",
+    "meaning": "het moment waarop je weggaat",
+    "quiz": [
+      {
+        "prompt": "Op welke dag was de zwemles gepland?",
+        "choices": [
+          "dinsdag",
+          "vrijdag",
+          "zondag"
+        ],
+        "evidence": "Op dinsdag zou de klas gaan zwemmen."
+      },
+      {
+        "prompt": "Wie belt naar school?",
+        "choices": [
+          "de badmeester",
+          "de buschauffeur",
+          "de directeur"
+        ],
+        "evidence": "Net voor het vertrek belt de badmeester naar school."
+      },
+      {
+        "prompt": "Waarom gaan ze naar de turnzaal?",
+        "choices": [
+          "Het water is te koud.",
+          "Hun sportzak is weg.",
+          "De bus is te vroeg."
+        ],
+        "evidence": "Het water in het grote bad is te koud."
+      },
+      {
+        "prompt": "Welke dag is de nieuwe poging?",
+        "choices": [
+          "vrijdag",
+          "woensdag",
+          "dinsdag"
+        ],
+        "evidence": "Na de les schrijft de juf op het bord dat ze vrijdag opnieuw zullen proberen te gaan zwemmen."
+      }
+    ]
+  },
+  {
+    "id": "boek14",
+    "title": "🦔 Een stille hoek",
+    "text": "Tijdens het opruimen van de tuin hoort Roos geritsel onder een hoop bladeren. Ze wil de bladeren met een hark bij elkaar vegen. Net op tijd ziet ze een klein donker neusje tussen de bladeren. Een egel heeft er een nest gemaakt. Roos laat de hoop liggen en zet op het pad een bordje met een tekening van een egel. Zo weten de anderen dat ze die hoek met rust moeten laten.",
+    "level": 3,
+    "word": "geritsel",
+    "meaning": "een zacht geluid van bewegende bladeren",
+    "quiz": [
+      {
+        "prompt": "Wat hoort Roos eerst?",
+        "choices": [
+          "geritsel",
+          "gezang",
+          "een knal"
+        ],
+        "evidence": "Tijdens het opruimen van de tuin hoort Roos geritsel onder een hoop bladeren."
+      },
+      {
+        "prompt": "Waar zit het dier?",
+        "choices": [
+          "onder de bladeren",
+          "in een boom",
+          "op het bord"
+        ],
+        "evidence": "Een egel heeft er een nest gemaakt."
+      },
+      {
+        "prompt": "Wat verandert er aan haar plan?",
+        "choices": [
+          "Ze laat de bladeren liggen.",
+          "Ze haalt een grotere hark.",
+          "Ze verhuist de egel."
+        ],
+        "evidence": "Roos laat de hoop liggen en zet op het pad een bordje met een tekening van een egel."
+      },
+      {
+        "prompt": "Waarom tekent ze een egel?",
+        "choices": [
+          "om het nest te beschermen",
+          "om een wedstrijd te winnen",
+          "om de weg naar school te tonen"
+        ],
+        "evidence": "Zo weten de anderen dat ze die hoek met rust moeten laten."
+      }
+    ]
+  },
+  {
+    "id": "boek15",
+    "title": "💌 Post voor oma",
+    "text": "De oma van Niek woont aan zee. Voor haar verjaardag wil hij een kaart sturen die niemand anders heeft. Hij knipt een boot uit blauw papier en plakt er een wit zeil op. Dan schrijft hij een wens op de achterkant van de kaart. Bij de brievenbus merkt hij dat de omslag nog op tafel ligt. Hij loopt terug naar huis, steekt de kaart in de omslag met het adres en vertrekt opnieuw.",
+    "level": 3,
+    "word": "omslag",
+    "meaning": "envelop",
+    "quiz": [
+      {
+        "prompt": "Waar woont oma?",
+        "choices": [
+          "aan zee",
+          "in het bos",
+          "in de bergen"
+        ],
+        "evidence": "De oma van Niek woont aan zee."
+      },
+      {
+        "prompt": "Wat is wit op de kaart?",
+        "choices": [
+          "het zeil",
+          "de boot",
+          "de zee"
+        ],
+        "evidence": "Hij knipt een boot uit blauw papier en plakt er een wit zeil op."
+      },
+      {
+        "prompt": "Wat is Niek vergeten?",
+        "choices": [
+          "de omslag",
+          "de kaart",
+          "het zeil"
+        ],
+        "evidence": "Bij de brievenbus merkt hij dat de omslag nog op tafel ligt."
+      },
+      {
+        "prompt": "Waarom is de omslag belangrijk?",
+        "choices": [
+          "Daar staat het adres op.",
+          "Hij maakt de boot sneller.",
+          "Hij is blauw."
+        ],
+        "evidence": "Hij loopt terug naar huis, steekt de kaart in de omslag met het adres en vertrekt opnieuw."
+      }
+    ]
+  },
+  {
+    "id": "boek16",
+    "title": "🪵 De brug van papier",
+    "text": "De meester geeft elk duo twee boeken en een blad papier. Tussen de boeken moet een brug komen die een speelgoedauto kan dragen. Bij de eerste proef leggen Liv en Bas het blad plat over de opening. De auto zakt meteen naar beneden. Dan vouwen ze het papier heen en weer als een waaier. Ze leggen het opnieuw op de boeken. Deze keer rijdt de auto veilig van de ene kant naar de andere.",
+    "level": 3,
+    "word": "duo",
+    "meaning": "twee mensen samen",
+    "quiz": [
+      {
+        "prompt": "Waaruit moet de brug bestaan?",
+        "choices": [
+          "papier",
+          "hout",
+          "stenen"
+        ],
+        "evidence": "De meester geeft elk duo twee boeken en een blad papier."
+      },
+      {
+        "prompt": "Wat gaat er de eerste keer mis?",
+        "choices": [
+          "De auto zakt.",
+          "Een boek valt.",
+          "De auto rijdt weg."
+        ],
+        "evidence": "De auto zakt meteen naar beneden."
+      },
+      {
+        "prompt": "Wat veranderen ze bij de tweede proef?",
+        "choices": [
+          "de vorm van het papier",
+          "de kleur van de auto",
+          "het aantal boeken"
+        ],
+        "evidence": "Dan vouwen ze het papier heen en weer als een waaier."
+      },
+      {
+        "prompt": "Wat leren ze uit de proef?",
+        "choices": [
+          "Vouwen kan papier sterker maken.",
+          "Een auto kan niet op papier rijden.",
+          "Boeken zijn altijd te klein."
+        ],
+        "evidence": "Deze keer rijdt de auto veilig van de ene kant naar de andere."
+      }
+    ]
+  },
+  {
+    "id": "boek17",
+    "title": "🗺️ De schat in het park",
+    "text": "Voor het feest van haar broer maakt Esra een schatkaart. Op de kaart staat een kruis bij de derde boom vanaf de ingang. Wanneer de gasten aankomen, lopen ze meteen naar de derde boom. Ze vinden alleen een leeg doosje. Esra bekijkt de kaart en begint te lachen. Het park heeft twee ingangen en de gasten zijn aan de andere kant begonnen. Ze tekent een fontein naast de juiste ingang. Even later vinden de kinderen de schat.",
+    "level": 3,
+    "word": "ingang",
+    "meaning": "de plek waar je naar binnen gaat",
+    "quiz": [
+      {
+        "prompt": "Waar staat het kruis?",
+        "choices": [
+          "bij de derde boom",
+          "bij de tweede bank",
+          "in de vijver"
+        ],
+        "evidence": "Op de kaart staat een kruis bij de derde boom vanaf de ingang."
+      },
+      {
+        "prompt": "Wat vinden de gasten eerst?",
+        "choices": [
+          "een leeg doosje",
+          "de schat",
+          "een sleutel"
+        ],
+        "evidence": "Ze vinden alleen een leeg doosje."
+      },
+      {
+        "prompt": "Waarom liep het mis?",
+        "choices": [
+          "Ze begonnen aan de verkeerde ingang.",
+          "Ze telden tot vier.",
+          "Er waren geen bomen."
+        ],
+        "evidence": "Het park heeft twee ingangen en de gasten zijn aan de andere kant begonnen."
+      },
+      {
+        "prompt": "Hoe maakt Esra de kaart duidelijker?",
+        "choices": [
+          "Ze tekent de fontein.",
+          "Ze wist het kruis.",
+          "Ze draait het blad om."
+        ],
+        "evidence": "Ze tekent een fontein naast de juiste ingang."
+      }
+    ]
+  },
+  {
+    "id": "boek18",
+    "title": "🥪 Geen kruimel meer",
+    "text": "Op de speelplaats ziet Kato elke middag stukjes brood naast de vuilnisbak liggen. Op een dag blijft ze na de bel even bij het raam staan. Een kraai landt op de rand van de bak en trekt er een zakje uit. Het brood valt op de grond. Kato vertelt aan de directeur wat ze gezien heeft. De volgende dag krijgt de bak een deksel. Sindsdien ligt er geen kruimel meer op die plek.",
+    "level": 3,
+    "word": "sindsdien",
+    "meaning": "vanaf dat moment",
+    "quiz": [
+      {
+        "prompt": "Wanneer ziet Kato het brood?",
+        "choices": [
+          "elke middag",
+          "elke avond",
+          "alleen op zondag"
+        ],
+        "evidence": "Op de speelplaats ziet Kato elke middag stukjes brood naast de vuilnisbak liggen."
+      },
+      {
+        "prompt": "Hoe ontdekt ze wat er gebeurt?",
+        "choices": [
+          "Ze kijkt door het raam.",
+          "Ze volgt de directeur.",
+          "Ze opent een zakje."
+        ],
+        "evidence": "Op een dag blijft ze na de bel even bij het raam staan."
+      },
+      {
+        "prompt": "Waardoor komt het brood op de grond?",
+        "choices": [
+          "Een kraai trekt een zakje uit de bak.",
+          "Kato gooit brood.",
+          "De bak valt om."
+        ],
+        "evidence": "Een kraai landt op de rand van de bak en trekt er een zakje uit."
+      },
+      {
+        "prompt": "Waarom helpt het deksel?",
+        "choices": [
+          "De kraai kan niet meer bij de zakjes.",
+          "Het brood wordt warmer.",
+          "Het raam gaat dicht."
+        ],
+        "evidence": "De volgende dag krijgt de bak een deksel."
+      }
+    ]
+  }
+]

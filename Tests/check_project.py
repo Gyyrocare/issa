@@ -24,7 +24,7 @@ for phase in target["buildPhases"]:
     phase = objects[phase]
     paths = {objects[objects[ref]["fileRef"]]["path"] for ref in phase["files"]}
     if phase["isa"] == "PBXSourcesBuildPhase":
-        assert paths == {"Leerpret.swift", "Model.swift", "Play.swift", "Studio.swift"}
+        assert paths == {"Leerpret.swift", "Model.swift", "Play.swift", "Studio.swift", "Books.swift"}
     if phase["isa"] == "PBXResourcesBuildPhase":
         assert paths == {"course.json", "words.json", "sentences.json", "Assets.xcassets", "Engine.js", "Luisteren", "Atelier"}
     for name in paths:
@@ -43,7 +43,7 @@ for ref in objects[target["buildConfigurationList"]]["buildConfigurations"]:
     settings = objects[ref]["buildSettings"]
     assert settings["TARGETED_DEVICE_FAMILY"] == "1,2"
     assert len(settings["INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad"].split()) == 4
-    assert settings["MARKETING_VERSION"] == "1.2"
-assert len(list(Path("App/Atelier").glob("*.m4a"))) == 22
+    assert settings["MARKETING_VERSION"] == "1.3"
+assert len(list(Path("App/Atelier").glob("*.m4a"))) == 51
 assert Path("App/Atelier/index.html").exists()
 print("iPhone and iPad settings and studio resources OK")

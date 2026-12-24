@@ -226,7 +226,7 @@ final class School: ObservableObject {
     func say(_ text: String, slow: Bool = false, recordingID: String? = nil) {
         stopAudio()
         if let clip = recordingID ?? (card?.audio == text ? card?.clip : nil),
-           let url = Bundle.main.url(forResource: clip, withExtension: "m4a", subdirectory: "Luisteren"),
+           let url = Bundle.main.url(forResource: clip, withExtension: "m4a", subdirectory: clip.hasPrefix("boek") ? "Atelier" : "Luisteren"),
            let recording = try? AVAudioPlayer(contentsOf: url) {
             recording.enableRate = true
             recording.rate = slow ? 0.8 : 1.0
